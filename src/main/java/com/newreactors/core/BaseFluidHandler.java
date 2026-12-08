@@ -4,11 +4,20 @@ import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 
-/** Vue fluide sur une liste de réservoirs : remplissage et vidange à définir par la sous-classe. */
+/**
+ * Vue fluide sur une liste de réservoirs, écrite avec les surcharges booléennes de la 1.10.2
+ * (null accepté en retour = rien). Par défaut : ni remplissage ni vidange.
+ */
 public abstract class BaseFluidHandler implements IFluidHandler {
 
     /** Réservoirs exposés (propriétés lues par les tuyaux, jauges d'autres mods). */
-    protected abstract FluidTank[] tanks();
+    protected FluidTank[] tanks() { return new FluidTank[0]; }
+
+    public int fill(FluidStack resource, boolean doFill) { return 0; }
+
+    public FluidStack drain(FluidStack resource, boolean doDrain) { return FluidStack.EMPTY; }
+
+    public FluidStack drain(int maxDrain, boolean doDrain) { return FluidStack.EMPTY; }
 
     @Override public int getTanks() { return tanks().length; }
 
@@ -24,9 +33,19 @@ public abstract class BaseFluidHandler implements IFluidHandler {
 
     @Override public boolean isFluidValid(int tank, FluidStack stack) { return true; }
 
-    @Override public int fill(FluidStack resource, FluidAction action) { return 0; }
+    @Override public final int fill(FluidStack resource, FluidAction action) {
+        return resource == null || resource.isEmpty() ? 0 : fill(resource, action.execute());
+    }
 
-    @Override public FluidStack drain(FluidStack resource, FluidAction action) { return FluidStack.EMPTY; }
+    @Override public final FluidStack drain(FluidStack resource, FluidAction action) {
+        if (resource == null || resource.isEmpty()) return FluidStack.EMPTY;
+        FluidStack d = drain(resource, action.execute());
+        return d == null ? FluidStack.EMPTY : d;
+    }
 
-    @Override public FluidStack drain(int maxDrain, FluidAction action) { return FluidStack.EMPTY; }
+    @Override public final FluidStack drain(int maxDrain, FluidAction action) {
+        if (maxDrain <= 0) return FluidStack.EMPTY;
+        FluidStack d = drain(maxDrain, action.execute());
+        return d == null ? FluidStack.EMPTY : d;
+    }
 }

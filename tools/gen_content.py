@@ -419,7 +419,7 @@ def gen_data():
             # le réservoir garde son contenu (données de BlockEntity copiées dans l'objet)
             entry = {"type": "minecraft:item", "name": f"{MODID}:{name}", "functions": [
                 {"function": "minecraft:copy_components", "source": "block_entity",
-                 "include": ["minecraft:block_entity_data"]}]}
+                 "include": ["newreactors:fluid"]}]}
         else:
             entry = {"type": "minecraft:item", "name": f"{MODID}:{name}"}
         wj(f"{MODID}/loot_table/blocks/{name}.json", {"type": "minecraft:block", "pools": [
