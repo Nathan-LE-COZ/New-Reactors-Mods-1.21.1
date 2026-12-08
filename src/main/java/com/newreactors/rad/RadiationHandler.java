@@ -30,14 +30,8 @@ public class RadiationHandler {
     private static final int PERIOD = 20;
     /** Débit (mSv/h) de la dernière seconde, par joueur : sert au crépitement du Geiger à chaque tick. */
     private final java.util.Map<Player, Double> lastRate = new java.util.WeakHashMap<>();
-    /** Bruit de fond du Geiger (clics par tick) et clics par tick ajoutés par mSv/h. */
-    static final double GEIGER_BACKGROUND = 0.02;
-    static final double GEIGER_PER_MSV_H = 0.015;
-
-    /** Probabilité d'au moins un clic pendant un tick (processus de Poisson), plafonnée à 1. */
-    static double geigerClickChance(double rateMsvH) {
-        return 1.0 - Math.exp(-(GEIGER_BACKGROUND + GEIGER_PER_MSV_H * Math.max(0, rateMsvH)));
-    }
+    /** Probabilité d'au moins un clic pendant un tick (cf. Geiger). */
+    static double geigerClickChance(double rateMsvH) { return Geiger.clickChance(rateMsvH); }
 
     @SubscribeEvent
     public void onPlayerTick(PlayerTickEvent.Post e) {
