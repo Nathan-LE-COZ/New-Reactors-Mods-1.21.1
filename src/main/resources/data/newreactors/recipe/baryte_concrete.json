@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BSB",
+    "GWG",
+    "BSB"
+  ],
+  "key": {
+    "B": {
+      "tag": "c:dusts/baryte"
+    },
+    "S": {
+      "item": "minecraft:sand"
+    },
+    "G": {
+      "item": "minecraft:gravel"
+    },
+    "W": {
+      "item": "minecraft:water_bucket"
+    }
+  },
+  "result": {
+    "id": "newreactors:baryte_concrete",
+    "count": 8
+  }
+}

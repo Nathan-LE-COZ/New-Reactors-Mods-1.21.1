@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "III",
+    "CCC",
+    "III"
+  ],
+  "key": {
+    "I": {
+      "item": "newreactors:ceramic_insulator"
+    },
+    "C": {
+      "tag": "c:ingots/copper"
+    }
+  },
+  "result": {
+    "id": "newreactors:hv_cable",
+    "count": 6
+  }
+}

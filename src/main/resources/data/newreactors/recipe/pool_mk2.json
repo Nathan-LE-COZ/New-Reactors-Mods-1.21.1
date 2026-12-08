@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "HAH",
+    "CTC",
+    "AWA"
+  ],
+  "key": {
+    "H": {
+      "tag": "c:ingots/high_pressure_steel"
+    },
+    "A": {
+      "tag": "c:ingots/alloy_steel"
+    },
+    "C": {
+      "tag": "c:ingots/steel"
+    },
+    "T": {
+      "item": "newreactors:transformer_winding"
+    },
+    "W": {
+      "item": "newreactors:ceramic_insulator"
+    }
+  },
+  "result": {
+    "id": "newreactors:pool_mk2"
+  }
+}

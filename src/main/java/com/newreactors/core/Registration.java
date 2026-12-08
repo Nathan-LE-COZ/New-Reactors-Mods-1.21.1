@@ -97,6 +97,7 @@ public final class Registration {
         });
         e.register(Registries.BLOCK_ENTITY_TYPE, ModBlockEntities::register);
         e.register(Registries.MENU, ModMenus::register);
+        e.register(Registries.RECIPE_SERIALIZER, h -> h.register(rl("fuel_assembly"), com.newreactors.recipe.FuelAssemblyRecipe.SERIALIZER));
         e.register(Registries.CREATIVE_MODE_TAB, h -> h.register(rl("main"), CreativeModeTab.builder()
                 .title(Component.translatable("itemGroup.newreactors"))
                 .icon(() -> new ItemStack(ModItems.YELLOWCAKE))

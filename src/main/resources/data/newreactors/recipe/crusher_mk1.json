@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "FCF",
+    "CTC",
+    "FFF"
+  ],
+  "key": {
+    "F": {
+      "tag": "c:ingots/steel"
+    },
+    "C": {
+      "item": "minecraft:piston"
+    },
+    "T": {
+      "tag": "c:dusts/redstone"
+    }
+  },
+  "result": {
+    "id": "newreactors:crusher_mk1"
+  }
+}

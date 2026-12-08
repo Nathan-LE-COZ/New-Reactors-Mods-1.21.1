@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "AHA",
+    "HCH",
+    "AHA"
+  ],
+  "key": {
+    "A": {
+      "tag": "c:ingots/alloy_steel"
+    },
+    "H": {
+      "tag": "c:ingots/high_pressure_steel"
+    },
+    "C": {
+      "item": "newreactors:reactor_casing"
+    }
+  },
+  "result": {
+    "id": "newreactors:steam_separator"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "newreactors:lead_block"
+    }
+  ],
+  "result": {
+    "id": "newreactors:lead_ingot",
+    "count": 9
+  }
+}

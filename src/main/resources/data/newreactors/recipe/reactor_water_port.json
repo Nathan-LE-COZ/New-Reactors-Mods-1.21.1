@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "newreactors:reactor_casing"
+    },
+    {
+      "item": "newreactors:fluid_pipe"
+    },
+    {
+      "tag": "c:ingots/copper"
+    }
+  ],
+  "result": {
+    "id": "newreactors:reactor_water_port"
+  }
+}

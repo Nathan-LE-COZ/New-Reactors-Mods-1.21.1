@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ABA",
+    "LTL",
+    "HBH"
+  ],
+  "key": {
+    "A": {
+      "tag": "c:ingots/alloy_steel"
+    },
+    "B": {
+      "item": "newreactors:bearing_high_speed"
+    },
+    "H": {
+      "tag": "c:ingots/high_pressure_steel"
+    },
+    "L": {
+      "item": "newreactors:turbine_blade_mk2"
+    },
+    "T": {
+      "item": "newreactors:turbine_shaft"
+    }
+  },
+  "result": {
+    "id": "newreactors:turbine_mk2"
+  }
+}

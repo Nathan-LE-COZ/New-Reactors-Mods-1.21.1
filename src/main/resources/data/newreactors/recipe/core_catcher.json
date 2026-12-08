@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "KZK",
+    "BCB",
+    "KZK"
+  ],
+  "key": {
+    "K": {
+      "item": "newreactors:baryte_concrete"
+    },
+    "Z": {
+      "tag": "c:ingots/zirconium"
+    },
+    "B": {
+      "tag": "c:dusts/boron_carbide"
+    },
+    "C": {
+      "item": "newreactors:reactor_casing"
+    }
+  },
+  "result": {
+    "id": "newreactors:core_catcher"
+  }
+}

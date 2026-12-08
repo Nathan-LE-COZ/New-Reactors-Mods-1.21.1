@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "newreactors:graphite_block"
+    }
+  ],
+  "result": {
+    "id": "newreactors:graphite",
+    "count": 9
+  }
+}

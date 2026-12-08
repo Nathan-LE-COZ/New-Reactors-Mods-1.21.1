@@ -30,7 +30,7 @@ public final class NebriumGear {
         @Override public int getUses() { return 3000; }
         @Override public float getSpeed() { return 16.0f; }
         @Override public float getAttackDamageBonus() { return 6.0f; }
-        @Override public TagKey<Block> getIncorrectBlocksForDrops() { return BlockTags.INCORRECT_FOR_NETHERITE_TOOL; }
+        @Override public TagKey<Block> getIncorrectBlocksForDrops() { return INCORRECT; }
         @Override public int getEnchantmentValue() { return 18; }
         @Override public Ingredient getRepairIngredient() { return Ingredient.of(ModItems.NEBRIUM_INGOT); }
     };
@@ -38,6 +38,9 @@ public final class NebriumGear {
     /** Matériau d'armure (textures newreactors:textures/models/armor/nebrium_layer_{1,2}.png). */
     public static final DeferredHolder<ArmorMaterial, ArmorMaterial> ARMOR =
             DeferredHolder.create(Registries.ARMOR_MATERIAL, Registration.rl("nebrium"));
+
+    /** Blocs que le Nébrium ne récolte pas (tag vide par défaut : tout se récolte). */
+    public static final TagKey<Block> INCORRECT = TagKey.create(Registries.BLOCK, Registration.rl("incorrect_for_nebrium_tool"));
 
     private NebriumGear() {}
 

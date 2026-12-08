@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "LLL",
+    "HGI"
+  ],
+  "key": {
+    "L": {
+      "tag": "c:ingots/lead"
+    },
+    "G": {
+      "item": "minecraft:glass_pane"
+    },
+    "H": {
+      "item": "newreactors:filter_hepa"
+    },
+    "I": {
+      "item": "newreactors:filter_iodine"
+    }
+  },
+  "result": {
+    "id": "newreactors:hazmat_helmet"
+  }
+}

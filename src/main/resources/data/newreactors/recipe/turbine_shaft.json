@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "H",
+    "H",
+    "H"
+  ],
+  "key": {
+    "H": {
+      "tag": "c:ingots/high_pressure_steel"
+    }
+  },
+  "result": {
+    "id": "newreactors:turbine_shaft"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": {
+    "item": "newreactors:boron_ore"
+  },
+  "result": {
+    "id": "newreactors:boron_dust",
+    "count": 2
+  },
+  "experience": 0.5,
+  "cookingtime": 200
+}

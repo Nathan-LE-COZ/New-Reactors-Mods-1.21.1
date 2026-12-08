@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": {
+    "tag": "minecraft:coals"
+  },
+  "result": {
+    "id": "newreactors:graphite"
+  },
+  "experience": 0.1,
+  "cookingtime": 200
+}

@@ -19,6 +19,8 @@ import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
+import net.neoforged.neoforge.client.event.RegisterSpriteSourceTypesEvent;
+import net.minecraft.client.renderer.texture.atlas.SpriteSourceType;
 import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import net.neoforged.neoforge.common.NeoForge;
@@ -31,6 +33,10 @@ public final class NewReactorsClient {
         bus.addListener(NewReactorsClient::screens);
         bus.addListener(NewReactorsClient::extensions);
         bus.addListener(NewReactorsClient::setup);
+        bus.addListener((RegisterSpriteSourceTypesEvent e) -> {
+            VanillaItemPalettes.TYPE = new SpriteSourceType(VanillaItemPalettes.CODEC);
+            e.register(Registration.rl("vanilla_palettes"), VanillaItemPalettes.TYPE);
+        });
         ClientRenderers.register(bus);
         NeoForge.EVENT_BUS.register(new HiddenEffects());
     }

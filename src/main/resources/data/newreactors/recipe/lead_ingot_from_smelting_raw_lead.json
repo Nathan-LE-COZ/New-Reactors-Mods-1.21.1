@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": {
+    "item": "newreactors:raw_lead"
+  },
+  "result": {
+    "id": "newreactors:lead_ingot"
+  },
+  "experience": 0.5,
+  "cookingtime": 200
+}

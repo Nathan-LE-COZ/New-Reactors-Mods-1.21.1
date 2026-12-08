@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:dusts/boron"
+    },
+    {
+      "tag": "c:dusts/boron"
+    },
+    {
+      "tag": "c:dusts/graphite"
+    },
+    {
+      "tag": "c:dusts/graphite"
+    }
+  ],
+  "result": {
+    "id": "newreactors:boron_carbide_powder",
+    "count": 2
+  }
+}

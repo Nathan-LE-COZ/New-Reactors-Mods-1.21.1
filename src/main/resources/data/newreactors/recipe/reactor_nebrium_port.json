@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "DID",
+    "TCT",
+    "DBD"
+  ],
+  "key": {
+    "D": {
+      "tag": "c:dusts/nebrium"
+    },
+    "I": {
+      "tag": "c:ingots/inconel"
+    },
+    "T": {
+      "tag": "c:ingots/titanium"
+    },
+    "C": {
+      "item": "newreactors:reactor_casing"
+    },
+    "B": {
+      "tag": "c:ingots/boron"
+    }
+  },
+  "result": {
+    "id": "newreactors:reactor_nebrium_port"
+  }
+}

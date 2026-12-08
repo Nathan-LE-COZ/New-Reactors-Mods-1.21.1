@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "IXI",
+    "CTC",
+    "IKI"
+  ],
+  "key": {
+    "I": {
+      "tag": "c:ingots/inconel"
+    },
+    "X": {
+      "tag": "c:ingots/titanium"
+    },
+    "C": {
+      "item": "newreactors:graphite_block"
+    },
+    "T": {
+      "item": "newreactors:alternator_coil_electrum"
+    },
+    "K": {
+      "item": "newreactors:ceramic_insulator"
+    }
+  },
+  "result": {
+    "id": "newreactors:foundry_mk3"
+  }
+}

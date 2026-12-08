@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": {
+    "item": "newreactors:raw_zircon"
+  },
+  "result": {
+    "id": "newreactors:zirconium_ingot"
+  },
+  "experience": 0.5,
+  "cookingtime": 200
+}

@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "FCF",
+    "CTC",
+    "FFF"
+  ],
+  "key": {
+    "F": {
+      "tag": "c:ingots/steel"
+    },
+    "C": {
+      "item": "newreactors:bearing_high_speed"
+    },
+    "T": {
+      "tag": "c:dusts/redstone"
+    }
+  },
+  "result": {
+    "id": "newreactors:centrifuge_mk1"
+  }
+}

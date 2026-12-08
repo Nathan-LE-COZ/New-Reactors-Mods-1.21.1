@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "KSK",
+    "K K",
+    "KSK"
+  ],
+  "key": {
+    "K": {
+      "item": "newreactors:baryte_concrete"
+    },
+    "S": {
+      "tag": "c:ingots/steel"
+    }
+  },
+  "result": {
+    "id": "newreactors:cooling_tower",
+    "count": 4
+  }
+}

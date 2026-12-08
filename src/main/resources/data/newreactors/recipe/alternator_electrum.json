@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "newreactors:reactor_casing"
+    },
+    {
+      "item": "newreactors:alternator_coil_electrum"
+    },
+    {
+      "tag": "c:ingots/steel"
+    }
+  ],
+  "result": {
+    "id": "newreactors:alternator_electrum"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": {
+    "item": "newreactors:fluorite_ore"
+  },
+  "result": {
+    "id": "newreactors:fluorite_dust",
+    "count": 2
+  },
+  "experience": 0.5,
+  "cookingtime": 200
+}

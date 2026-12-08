@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "newreactors:reactor_casing"
+    },
+    {
+      "item": "minecraft:hopper"
+    },
+    {
+      "tag": "c:ingots/steel"
+    }
+  ],
+  "result": {
+    "id": "newreactors:reactor_fuel_input_port"
+  }
+}

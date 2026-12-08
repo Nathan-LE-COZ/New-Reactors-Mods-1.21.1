@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": {
+    "item": "newreactors:boron_dust"
+  },
+  "result": {
+    "id": "newreactors:boron_ingot"
+  },
+  "experience": 0.5,
+  "cookingtime": 200
+}

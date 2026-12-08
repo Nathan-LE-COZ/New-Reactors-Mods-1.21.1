@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "IXI",
+    "HCH",
+    "IXI"
+  ],
+  "key": {
+    "I": {
+      "tag": "c:ingots/inconel"
+    },
+    "X": {
+      "tag": "c:ingots/titanium"
+    },
+    "H": {
+      "tag": "c:ingots/high_pressure_steel"
+    },
+    "C": {
+      "item": "newreactors:reactor_casing"
+    }
+  },
+  "result": {
+    "id": "newreactors:pressurizer"
+  }
+}

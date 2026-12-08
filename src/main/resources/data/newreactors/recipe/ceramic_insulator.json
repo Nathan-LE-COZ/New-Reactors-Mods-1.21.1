@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:dusts/boron_carbide"
+    },
+    {
+      "tag": "c:dusts/boron_carbide"
+    },
+    {
+      "tag": "c:ingots/zirconium"
+    }
+  ],
+  "result": {
+    "id": "newreactors:ceramic_insulator"
+  }
+}

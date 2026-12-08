@@ -1,0 +1,36 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:dusts/graphite"
+    },
+    {
+      "tag": "c:dusts/graphite"
+    },
+    {
+      "tag": "c:dusts/graphite"
+    },
+    {
+      "tag": "c:dusts/graphite"
+    },
+    {
+      "item": "minecraft:paper"
+    },
+    {
+      "item": "minecraft:paper"
+    },
+    {
+      "item": "minecraft:paper"
+    },
+    {
+      "item": "minecraft:iron_bars"
+    },
+    {
+      "item": "minecraft:iron_bars"
+    }
+  ],
+  "result": {
+    "id": "newreactors:filter_hepa"
+  }
+}

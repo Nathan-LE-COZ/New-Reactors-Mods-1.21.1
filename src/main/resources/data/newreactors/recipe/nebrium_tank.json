@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "INI",
+    "GTG",
+    "INI"
+  ],
+  "key": {
+    "I": {
+      "tag": "c:ingots/inconel"
+    },
+    "N": {
+      "tag": "c:ingots/nebrium"
+    },
+    "G": {
+      "item": "newreactors:reactor_glass"
+    },
+    "T": {
+      "item": "newreactors:fluid_tank"
+    }
+  },
+  "result": {
+    "id": "newreactors:nebrium_tank"
+  }
+}

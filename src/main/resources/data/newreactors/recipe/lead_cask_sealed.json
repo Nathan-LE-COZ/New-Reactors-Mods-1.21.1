@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "newreactors:lead_cask_empty"
+    },
+    {
+      "item": "newreactors:vitrified_waste"
+    },
+    {
+      "tag": "c:ingots/lead"
+    }
+  ],
+  "result": {
+    "id": "newreactors:lead_cask_sealed"
+  }
+}

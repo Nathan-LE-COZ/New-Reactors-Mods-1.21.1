@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ZTZ",
+    "ZCZ"
+  ],
+  "key": {
+    "Z": {
+      "tag": "c:ingots/zirconium"
+    },
+    "T": {
+      "tag": "c:ingots/tin"
+    },
+    "C": {
+      "tag": "c:ingots/chromium"
+    }
+  },
+  "result": {
+    "id": "newreactors:zircaloy_ingot",
+    "count": 4
+  }
+}

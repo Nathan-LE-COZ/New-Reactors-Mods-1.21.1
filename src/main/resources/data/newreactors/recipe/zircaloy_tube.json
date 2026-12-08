@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "Z Z",
+    "Z Z",
+    "Z Z"
+  ],
+  "key": {
+    "Z": {
+      "tag": "c:ingots/zircaloy"
+    }
+  },
+  "result": {
+    "id": "newreactors:zircaloy_tube"
+  }
+}

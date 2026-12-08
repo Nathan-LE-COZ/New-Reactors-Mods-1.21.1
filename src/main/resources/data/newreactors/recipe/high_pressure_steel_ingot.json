@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SGS",
+    "ZES",
+    "SGS"
+  ],
+  "key": {
+    "S": {
+      "tag": "c:ingots/steel"
+    },
+    "G": {
+      "tag": "c:dusts/graphite"
+    },
+    "Z": {
+      "tag": "c:ingots/zirconium"
+    },
+    "E": {
+      "tag": "c:ingots/alloy_steel"
+    }
+  },
+  "result": {
+    "id": "newreactors:high_pressure_steel_ingot"
+  }
+}

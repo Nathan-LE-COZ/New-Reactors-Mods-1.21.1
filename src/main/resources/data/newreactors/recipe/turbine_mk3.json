@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "IBI",
+    "LTL",
+    "XCX"
+  ],
+  "key": {
+    "I": {
+      "tag": "c:ingots/inconel"
+    },
+    "B": {
+      "item": "newreactors:bearing_high_speed"
+    },
+    "X": {
+      "tag": "c:ingots/titanium"
+    },
+    "C": {
+      "item": "newreactors:ceramic_insulator"
+    },
+    "L": {
+      "item": "newreactors:turbine_blade_mk3"
+    },
+    "T": {
+      "item": "newreactors:turbine_shaft"
+    }
+  },
+  "result": {
+    "id": "newreactors:turbine_mk3"
+  }
+}

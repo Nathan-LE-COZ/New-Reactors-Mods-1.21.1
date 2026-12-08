@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "newreactors:alternator_coil_electrum"
+    },
+    {
+      "tag": "c:ingots/boron"
+    },
+    {
+      "tag": "c:ingots/inconel"
+    },
+    {
+      "tag": "c:ingots/inconel"
+    }
+  ],
+  "result": {
+    "id": "newreactors:alternator_coil_superconductor"
+  }
+}

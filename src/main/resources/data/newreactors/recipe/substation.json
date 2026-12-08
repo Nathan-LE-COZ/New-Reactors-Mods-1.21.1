@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "newreactors:reactor_casing"
+    },
+    {
+      "item": "newreactors:transformer_winding"
+    },
+    {
+      "item": "newreactors:transformer_winding"
+    },
+    {
+      "item": "newreactors:ceramic_insulator"
+    },
+    {
+      "tag": "c:ingots/steel"
+    }
+  ],
+  "result": {
+    "id": "newreactors:substation"
+  }
+}

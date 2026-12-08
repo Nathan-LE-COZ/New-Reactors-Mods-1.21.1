@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SBS",
+    "LTL",
+    "SBS"
+  ],
+  "key": {
+    "S": {
+      "tag": "c:ingots/steel"
+    },
+    "B": {
+      "item": "newreactors:bearing_high_speed"
+    },
+    "L": {
+      "item": "newreactors:turbine_blade_mk1"
+    },
+    "T": {
+      "item": "newreactors:turbine_shaft"
+    }
+  },
+  "result": {
+    "id": "newreactors:turbine_mk1"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "type": "newreactors:fuel_assembly",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "newreactors:zircaloy_tube"
+    },
+    {
+      "item": "newreactors:uo2_pellet"
+    },
+    {
+      "item": "newreactors:uo2_pellet"
+    },
+    {
+      "item": "newreactors:uo2_pellet"
+    },
+    {
+      "item": "newreactors:uo2_pellet"
+    },
+    {
+      "item": "newreactors:uo2_pellet"
+    },
+    {
+      "item": "newreactors:uo2_pellet"
+    },
+    {
+      "tag": "c:ingots/steel"
+    },
+    {
+      "tag": "c:ingots/steel"
+    }
+  ],
+  "result": {
+    "id": "newreactors:uo2_fuel_assembly"
+  }
+}

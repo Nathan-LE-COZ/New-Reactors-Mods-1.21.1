@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "TNT",
+    "PGP",
+    "TNT"
+  ],
+  "key": {
+    "T": {
+      "tag": "c:ingots/titanium"
+    },
+    "N": {
+      "tag": "c:ingots/nebrium"
+    },
+    "P": {
+      "item": "newreactors:fluid_pipe"
+    },
+    "G": {
+      "item": "newreactors:reactor_glass"
+    }
+  },
+  "result": {
+    "id": "newreactors:nebrium_pipe",
+    "count": 4
+  }
+}

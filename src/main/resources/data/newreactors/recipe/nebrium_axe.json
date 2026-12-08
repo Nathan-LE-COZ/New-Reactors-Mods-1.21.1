@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "NN",
+    "NT",
+    " T"
+  ],
+  "key": {
+    "N": {
+      "tag": "c:ingots/nebrium"
+    },
+    "T": {
+      "tag": "c:ingots/titanium"
+    }
+  },
+  "result": {
+    "id": "newreactors:nebrium_axe"
+  }
+}

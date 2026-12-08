@@ -1,0 +1,36 @@
+{
+  "type": "newreactors:fuel_assembly",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "newreactors:zircaloy_tube"
+    },
+    {
+      "item": "newreactors:mox_pellet"
+    },
+    {
+      "item": "newreactors:mox_pellet"
+    },
+    {
+      "item": "newreactors:mox_pellet"
+    },
+    {
+      "item": "newreactors:mox_pellet"
+    },
+    {
+      "item": "newreactors:mox_pellet"
+    },
+    {
+      "item": "newreactors:mox_pellet"
+    },
+    {
+      "tag": "c:ingots/steel"
+    },
+    {
+      "tag": "c:ingots/steel"
+    }
+  ],
+  "result": {
+    "id": "newreactors:mox_fuel_assembly"
+  }
+}
