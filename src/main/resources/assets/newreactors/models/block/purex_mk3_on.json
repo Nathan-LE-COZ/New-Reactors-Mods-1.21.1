@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "newreactors:block/purex_mk3_front_on",
+    "side": "newreactors:block/purex_mk3_side",
+    "top": "newreactors:block/purex_mk3_top",
+    "particle": "newreactors:block/purex_mk3_side"
+  }
+}

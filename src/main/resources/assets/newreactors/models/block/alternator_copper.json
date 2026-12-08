@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "newreactors:block/alternator_copper_top",
+    "side": "newreactors:block/alternator_copper_side",
+    "particle": "newreactors:block/alternator_copper_side"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "newreactors:block/fluid_tank"
+    }
+  }
+}

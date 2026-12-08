@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "newreactors:item/boric_acid_bucket"
+  }
+}

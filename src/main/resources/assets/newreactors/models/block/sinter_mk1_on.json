@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "newreactors:block/sinter_mk1_front_on",
+    "side": "newreactors:block/sinter_mk1_side",
+    "top": "newreactors:block/sinter_mk1_top",
+    "particle": "newreactors:block/sinter_mk1_side"
+  }
+}

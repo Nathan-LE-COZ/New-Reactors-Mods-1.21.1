@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "newreactors:block/steam_separator_top",
+    "side": "newreactors:block/steam_separator_side",
+    "particle": "newreactors:block/steam_separator_side"
+  }
+}

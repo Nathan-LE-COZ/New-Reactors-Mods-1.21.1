@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "newreactors:block/mixer_mk1_front",
+    "side": "newreactors:block/mixer_mk1_side",
+    "top": "newreactors:block/mixer_mk1_top",
+    "particle": "newreactors:block/mixer_mk1_side"
+  }
+}

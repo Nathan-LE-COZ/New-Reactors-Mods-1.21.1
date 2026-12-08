@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "newreactors:block/reactor_controller_mk1"
+  }
+}

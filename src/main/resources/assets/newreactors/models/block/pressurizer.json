@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "newreactors:block/pressurizer_top",
+    "side": "newreactors:block/pressurizer_side",
+    "particle": "newreactors:block/pressurizer_side"
+  }
+}

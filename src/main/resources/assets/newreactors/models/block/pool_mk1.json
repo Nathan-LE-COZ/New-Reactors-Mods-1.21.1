@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "newreactors:block/pool_mk1_front",
+    "side": "newreactors:block/pool_mk1_side",
+    "top": "newreactors:block/pool_mk1_top",
+    "particle": "newreactors:block/pool_mk1_side"
+  }
+}

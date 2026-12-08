@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "newreactors:nebrium_ore",
+    "newreactors:nebrium_pipe",
+    "newreactors:nebrium_tank",
+    "newreactors:reactor_nebrium_output_port",
+    "newreactors:reactor_nebrium_port"
+  ]
+}

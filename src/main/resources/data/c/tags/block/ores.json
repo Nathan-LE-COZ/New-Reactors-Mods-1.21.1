@@ -1,0 +1,19 @@
+{
+  "replace": false,
+  "values": [
+    "newreactors:uranium_ore",
+    "newreactors:zircon_ore",
+    "newreactors:fluorite_ore",
+    "newreactors:sulfur_ore",
+    "newreactors:nickel_ore",
+    "newreactors:tin_ore",
+    "newreactors:chromium_ore",
+    "newreactors:silver_ore",
+    "newreactors:titanium_ore",
+    "newreactors:baryte_ore",
+    "newreactors:copper_ore",
+    "newreactors:boron_ore",
+    "newreactors:lead_ore",
+    "newreactors:nebrium_ore"
+  ]
+}

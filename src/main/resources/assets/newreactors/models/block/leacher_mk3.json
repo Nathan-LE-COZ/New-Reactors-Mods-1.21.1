@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "newreactors:block/leacher_mk3_front",
+    "side": "newreactors:block/leacher_mk3_side",
+    "top": "newreactors:block/leacher_mk3_top",
+    "particle": "newreactors:block/leacher_mk3_side"
+  }
+}

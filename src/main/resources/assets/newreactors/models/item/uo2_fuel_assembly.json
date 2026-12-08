@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "newreactors:item/uo2_fuel_assembly"
+  }
+}

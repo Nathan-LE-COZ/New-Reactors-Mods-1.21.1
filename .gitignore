@@ -1,0 +1,26 @@
+# Gradle / build
+.gradle/
+build/
+run/
+out/
+bin/
+*.class
+
+# IDE
+.idea/
+.vscode/
+*.iml
+.classpath
+.project
+.settings/
+
+# OS
+.DS_Store
+Thumbs.db
+__pycache__/
+
+# Jar publié uniquement sur la branche dist-jar
+/dist/
+tools/.cache/
+tools/node_modules/
+node_modules/

@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "newreactors:block/reactor_controller_mk1"
+    }
+  }
+}
