@@ -766,7 +766,7 @@ def main():
 
     # 5. manuel + règles
     manual = {}
-    for lg, fn in (("fr", "fr_FR.json"), ("en", "en_US.json")):
+    for lg, fn in (("fr", "fr_fr.json"), ("en", "en_us.json")):
         manual[lg] = jload(os.path.join(RES, "manual", fn))
     tiers = {}
     for m in re.finditer(r'(MK\d)\("(mk\d)",\s*(\d+),\s*([\d_]+),\s*([\d_]+)', read(os.path.join(JAVA, "sim/reactor/ReactorTier.java"))):
