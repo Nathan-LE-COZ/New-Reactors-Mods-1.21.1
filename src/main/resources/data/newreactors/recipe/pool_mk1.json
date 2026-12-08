@@ -11,7 +11,7 @@
       "tag": "c:ingots/steel"
     },
     "C": {
-      "tag": "c:ingots/steel"
+      "item": "newreactors:baryte_concrete"
     },
     "T": {
       "tag": "c:dusts/redstone"

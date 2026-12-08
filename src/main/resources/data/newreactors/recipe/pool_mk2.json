@@ -14,7 +14,7 @@
       "tag": "c:ingots/alloy_steel"
     },
     "C": {
-      "tag": "c:ingots/steel"
+      "item": "newreactors:baryte_concrete"
     },
     "T": {
       "item": "newreactors:transformer_winding"

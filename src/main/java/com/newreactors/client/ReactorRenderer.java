@@ -205,6 +205,12 @@ public class ReactorRenderer implements BlockEntityRenderer<ReactorTile> {
         return true;
     }
 
+    /** 128 blocs, comme getMaxRenderDistanceSquared en 1.10.2 (64 par défaut). */
+    @Override
+    public int getViewDistance() {
+        return 128;
+    }
+
     @Override
     public AABB getRenderBoundingBox(ReactorTile te) {
         return te.renderBox();

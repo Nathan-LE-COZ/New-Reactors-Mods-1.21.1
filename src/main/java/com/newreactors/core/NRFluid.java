@@ -19,7 +19,7 @@ import net.neoforged.neoforge.registries.RegisterEvent;
 /**
  * Fluide ou gaz du mod : type, source, écoulement, bloc et seau. Enregistrés dans l'ordre des registres
  * (fluides, blocs, items, puis types de fluide), d'où les suppliers paresseux.
- * Textures : newreactors:block/fluids/&lt;name&gt;_still / _flow. Les gaz ne montent plus (densité gardée pour info).
+ * Textures : newreactors:block/fluids/&lt;name&gt;_still / _flow. Gaz : écoulement inversé ({@link GasFluid}).
  */
 public class NRFluid {
 
@@ -49,8 +49,8 @@ public class NRFluid {
     public ResourceLocation id() { return Registration.rl(name); }
 
     public void registerFluids(RegisterEvent.RegisterHelper<Fluid> h) {
-        source = new BaseFlowingFluid.Source(props);
-        flowing = new BaseFlowingFluid.Flowing(props);
+        source = gaseous ? new GasFluid.Source(props) : new BaseFlowingFluid.Source(props);
+        flowing = gaseous ? new GasFluid.Flowing(props) : new BaseFlowingFluid.Flowing(props);
         h.register(id(), source);
         h.register(Registration.rl("flowing_" + name), flowing);
     }
