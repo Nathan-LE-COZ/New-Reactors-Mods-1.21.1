@@ -39,20 +39,20 @@ Cycle du combustible nucléaire complet et réacteurs multiblocs MK1 → MK3, ph
 | Palettes vanilla | `TextureStitchEvent` | `SpriteSource` `newreactors:vanilla_palettes` (`assets/minecraft/atlases/blocks.json`) |
 | Lang | `.lang` | `.json` ; `msg.*` / `tooltip.*` en `%s` uniquement (Component) |
 
-| Gaz | `BlockFluidClassic` densité < 0 | `core/GasFluid` : écoulement inversé (colonne montante, nappe sous plafond) |
+| Gaz | `BlockFluidClassic` densité < 0 | `core/GasFluid` : écoulement inversé (colonne montante, nappe sous plafond) ; rendu `client/GasRenderer` (nappe collée au plafond) |
+| Config minerais | `Configuration` Forge | `NRConfig` (`config/newreactors-common.toml`, `worldgen.<minerai>.veinsPerChunk/veinSize/minY/maxY`) lue par `worldgen/ConfigOreFeature` + `ConfigOrePlacement` |
 
 Écarts connus : le ramassage au seau est géré par vanilla ; connexions des conduits stockées dans l'état du bloc ;
-outils Nébrium : tag `newreactors:incorrect_for_nebrium_tool` ; réglages des minerais dans les JSON worldgen
-(plus dans la config) ; rendu des nappes de gaz en bas du bloc (renderer liquide vanilla).
+outils Nébrium : tag `newreactors:incorrect_for_nebrium_tool`.
 
 ## Statut
 
 - [x] Compilation, 134 tests JUnit verts, chargement du mod (run `data`) sans erreur
 - [x] Audit statique assets/data (`tools/check_assets.py`) : 0 erreur (modèles, textures, lang, sons, tags, recettes, loot)
-- [x] 4 GameTests verts (`./gradlew runGameTestServer`) : 132 recettes chargées et tags résolus, pose des 84 blocs, gaz montant, liquide
-- [x] Client (Xvfb) : chargement sans erreur de modèle/texture, 173 icônes rendues
+- [x] 9 GameTests verts (`./gradlew runGameTestServer`) : recettes/tags, pose des 84 blocs, gaz (colonne + nappe, rien au sol), minerais via config (veine + placement), MK1 formé puis cassé, broyeur, réservoir qui garde son fluide, liquide
+- [x] Client (Xvfb) : chargement sans erreur de modèle/texture, 173 icônes rendues ; MK1/2/3 formés, gaz, verre/réservoirs transparents, toutes les GUI ouvertes au clic droit, manuel — captures `docs/captures_1_21_1/`
 - [x] Blocs, BE, menus, écrans, renderers, manuel, radioprotection, équipement Nébrium, 132 recettes
-- [ ] **Validation en jeu manuelle** (GUI, multibloc, réacteur) — checklist `docs/TESTS_EN_JEU.md`
+- [ ] **Validation en jeu manuelle** (réacteur en marche avec combustible, chaîne vapeur/électricité) — checklist `docs/TESTS_EN_JEU.md`
 - [ ] Équilibrage après tests
 
 ## Build

@@ -20,6 +20,8 @@ import java.util.List;
 public class GuiFuelPort extends NRScreen<ContainerFuelPort> {
 
     private static final int W = 176, H = 166;
+    /** Barre de titre claire de la texture : x 6..145, hachures ensuite. */
+    private static final int TITLE_MAX = 145 - 8 - 1;
     private static final int TX = 93, TY = 24, LINE = 11;
     private final ContainerFuelPort c;
 
@@ -57,13 +59,13 @@ public class GuiFuelPort extends NRScreen<ContainerFuelPort> {
 
     @Override
     protected void drawGuiContainerForegroundLayer(int mouseX, int mouseY) {
-        drawString(trim(title.getString(), W - 30), 8, 7, 0x404040);
+        drawStringFit(title.getString(), 8, 7, TITLE_MAX, 0x404040, false);
         row(t("reactor"), c.isLinked() ? "MK" + (c.getTier() + 1) : "-", TY);
         row(t("fresh"), String.valueOf(c.count(0)), TY + LINE);
         row(t("spent"), String.valueOf(c.count(1)), TY + 2 * LINE);
         row(t("corium"), String.valueOf(c.count(2)), TY + 3 * LINE);
         String hint = I18n.get(c.isOutput() ? "gui.newreactors.fuel_port.hint_out" : "gui.newreactors.fuel_port.hint_in");
-        drawString(trim(hint, 80), 8, 66, 0x404040);
+        drawStringFit(hint, 8, 65, 80, 0x404040, false);
         drawString(I18n.get("container.inventory"), 7, ContainerFuelPort.INV_TOP - 10, 0x383838);
     }
 

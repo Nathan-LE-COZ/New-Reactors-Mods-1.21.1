@@ -2,23 +2,8 @@
   "feature": "newreactors:sulfur_ore",
   "placement": [
     {
-      "type": "minecraft:count",
-      "count": 5
-    },
-    {
-      "type": "minecraft:in_square"
-    },
-    {
-      "type": "minecraft:height_range",
-      "height": {
-        "type": "minecraft:uniform",
-        "min_inclusive": {
-          "absolute": 0
-        },
-        "max_inclusive": {
-          "absolute": 50
-        }
-      }
+      "type": "newreactors:config_ore",
+      "ore": "sulfur_ore"
     },
     {
       "type": "minecraft:biome"

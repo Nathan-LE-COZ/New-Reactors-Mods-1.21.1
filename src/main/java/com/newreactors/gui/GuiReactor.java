@@ -25,6 +25,8 @@ public class GuiReactor extends NRScreen<ContainerReactor> {
 
     private static final ResourceLocation TEX = Registration.rl("textures/gui/reactor_controller.png");
     private static final int LED_X = 241, LED_Y = 7;
+    /** En-tête de la texture : titre sur x 12..189 (hachures 190..205), état sur x 206..247. */
+    private static final int TITLE_MAX = 189 - 18 - 2, STATUS_X0 = 208;
     private final ContainerReactor container;
     private final boolean mk3;
     private FlatButton btnCoolant, btnBoron, btnSteam, btnScram, btnReset, btnRodsDown, btnRodsUp;
@@ -143,13 +145,13 @@ public class GuiReactor extends NRScreen<ContainerReactor> {
 
     @Override
     protected void drawGuiContainerForegroundLayer(int mouseX, int mouseY) {
-        drawString(I18n.get("gui.newreactors.reactor", container.getTile().getTier().name()), 18, 6, 0xFFFFFF);
+        drawStringFit(I18n.get("gui.newreactors.reactor", container.getTile().getTier().name()), 18, 6, TITLE_MAX, 0xFFFFFF, false);
         int state = state();
         String status = I18n.get(!container.isValid() ? "gui.newreactors.status.invalid"
                 : container.isContained() ? "gui.newreactors.status.contained"
                 : container.isScrammed() ? "gui.newreactors.scram" : "gui.newreactors.state." + state);
-        drawString(status, LED_X - 4 - width(status),
-                6, GuiDraw.STATE_COLORS[state]);
+        // case sombre de l'état : x 206..247 de la texture, LED comprise
+        drawStringFit(status, LED_X - 4, 6, LED_X - 4 - STATUS_X0, GuiDraw.STATE_COLORS[state], true);
         drawString(I18n.get("gui.newreactors.fuel"), 10, 48, GuiDraw.LABEL);
         drawString(I18n.get("container.inventory"), 7, GuiLayouts.R_INV_TOP - 11, 0x383838);
         drawString(I18n.get("gui.newreactors.equipment"), GuiLayouts.R_TOGGLE_X + 2, 160, GuiDraw.LABEL);

@@ -55,7 +55,7 @@ public class GuiExtractor extends NRScreen<ContainerExtractor> {
 
     @Override
     protected void drawGuiContainerForegroundLayer(int mouseX, int mouseY) {
-        drawString(I18n.get("block.newreactors.item_extractor"), 8, 7, 0x404040);
+        drawStringFit(I18n.get("block.newreactors.item_extractor"), 8, 7, 136, 0x404040, false);
         row(I18n.get("gui.newreactors.extractor.mode"),
                 I18n.get(c.isWhitelist() ? "gui.newreactors.extractor.only" : "gui.newreactors.extractor.except"), TY);
         row(I18n.get("gui.newreactors.extractor.front"), I18n.get("gui.newreactors.face." + FACES[Math.max(0, Math.min(5, c.getFace()))]), TY + LINE);

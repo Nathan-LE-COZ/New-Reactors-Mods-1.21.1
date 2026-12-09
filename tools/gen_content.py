@@ -283,6 +283,8 @@ WORLDGEN = {
     "lead_ore":     (8, 8, 0, 60),
     "nebrium_ore":  (6, 4, 10, 75),
 }
+# Blocs vitrés rendus en CUTOUT (verre du réacteur, réservoirs)
+CUTOUT_BLOCKS = {"reactor_glass", "fluid_tank", "nebrium_tank"}
 # Minerais de l'End : remplacent la pierre de l'End (clé de config <nom>_end), modèle sur end_stone
 END_ORES = {"nebrium_ore"}
 
@@ -463,7 +465,9 @@ def gen_data():
     wj(f"{MODID}/tags/item/fuel_assemblies.json", {"values": [f"{MODID}:uo2_fuel_assembly", f"{MODID}:mox_fuel_assembly"]})
 
     # Génération des minerais : configured_feature + placed_feature + biome_modifier (datapack, modifiable)
-    # Ancien réglage 1.10.2 (filons/chunk, taille, Y min, Y max) repris tel quel.
+    # Réglages (filons/chunk, taille, Y min, Y max) lus dans config/newreactors-common.toml (NRConfig) :
+    # feature newreactors:config_ore (taille) + placement newreactors:config_ore (nombre, Y).
+    # Les valeurs de WORLDGEN ne servent qu'au champ "size" (ignoré à la génération) : garder NRConfig à jour.
     for name, (count, size, miny, maxy) in WORLDGEN.items():
         end = name in END_ORES
         if end:
@@ -475,13 +479,9 @@ def gen_data():
                        {"target": {"predicate_type": "minecraft:tag_match", "tag": "minecraft:deepslate_ore_replaceables"},
                         "state": {"Name": f"{MODID}:{name}"}}]
         wj(f"{MODID}/worldgen/configured_feature/{name}.json",
-           {"type": "minecraft:ore", "config": {"size": size, "discard_chance_on_air_exposure": 0.0, "targets": targets}})
+           {"type": f"{MODID}:config_ore", "config": {"size": size, "discard_chance_on_air_exposure": 0.0, "targets": targets}})
         wj(f"{MODID}/worldgen/placed_feature/{name}.json", {"feature": f"{MODID}:{name}", "placement": [
-            {"type": "minecraft:count", "count": count},
-            {"type": "minecraft:in_square"},
-            {"type": "minecraft:height_range", "height": {"type": "minecraft:uniform",
-                                                          "min_inclusive": {"absolute": miny},
-                                                          "max_inclusive": {"absolute": maxy}}},
+            {"type": f"{MODID}:config_ore", "ore": name + "_end" if end else name},
             {"type": "minecraft:biome"}]})
         wj(f"{MODID}/neoforge/biome_modifier/{name}.json", {
             "type": "neoforge:add_features",
@@ -682,8 +682,8 @@ def gen_assets():
         "msg.newreactors.nebrium_mk3_only": "Nebrium: MK3 reactor only",
         "gui.newreactors.info.fresh": "New fuel",
         "gui.newreactors.info.spent": "Spent fuel",
-        "gui.newreactors.fuel_port.hint_in": "New UO2 / MOX only",
-        "gui.newreactors.fuel_port.hint_out": "Spent + corium pushed out",
+        "gui.newreactors.fuel_port.hint_in": "New UO2/MOX only",
+        "gui.newreactors.fuel_port.hint_out": "Spent + corium out",
         "gui.newreactors.extractor.whitelist": "Whitelist",
         "gui.newreactors.extractor.blacklist": "Blacklist",
         "gui.newreactors.extractor.mode": "Filter",
@@ -916,8 +916,8 @@ def gen_assets():
         "msg.newreactors.nebrium_mk3_only": "Nébrium : réacteur MK3 uniquement",
         "gui.newreactors.info.fresh": "Neufs",
         "gui.newreactors.info.spent": "Usés",
-        "gui.newreactors.fuel_port.hint_in": "UO2 / MOX neufs seulement",
-        "gui.newreactors.fuel_port.hint_out": "Usés + corium éjectés",
+        "gui.newreactors.fuel_port.hint_in": "UO2/MOX neufs",
+        "gui.newreactors.fuel_port.hint_out": "Usés + corium",
         "gui.newreactors.extractor.whitelist": "Liste blanche",
         "gui.newreactors.extractor.blacklist": "Liste noire",
         "gui.newreactors.extractor.mode": "Filtre",
@@ -1014,6 +1014,9 @@ def gen_assets():
                                   for t in ("#stone", "#overlay")]}
         else:
             model = {"parent": "minecraft:block/cube_all", "textures": {"all": tp}}
+            if name in CUTOUT_BLOCKS:
+                # 1.10.2 : getBlockLayer() = CUTOUT (sinon les pixels transparents sortent en noir)
+                model["render_type"] = "minecraft:cutout"
         write(os.path.join(RES, f"models/block/{name}.json"), json.dumps(model, indent=2))
         write(os.path.join(RES, f"models/item/{name}.json"), json.dumps(
             {"parent": f"{MODID}:block/{name}"}, indent=2))

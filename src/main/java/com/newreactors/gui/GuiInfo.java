@@ -262,7 +262,7 @@ public class GuiInfo extends NRScreen<ContainerInfo> {
 
     @Override
     protected void drawGuiContainerForegroundLayer(int mouseX, int mouseY) {
-        drawString(titleText, 8, 7, 0x404040);
+        drawStringFit(titleText, 8, 7, 160, 0x404040, false); // barre claire x 6..169
         int tx = screenX(gauges().size()) + 5, ty = 25;
         List<String[]> r = rows();
         for (int i = 0; i < r.size(); i++) {
@@ -271,7 +271,6 @@ public class GuiInfo extends NRScreen<ContainerInfo> {
             drawString(val, W - 12 - width(val), ty + i * LINE, GuiDraw.VALUE);
         }
         Object[] s = status();
-        String msg = trim((String) s[1], W - tx - 12);
-        drawString(msg, tx, H - 16, GuiDraw.STATE_COLORS[(Integer) s[0]]);
+        drawStringFit((String) s[1], tx, H - 16, W - tx - 12, GuiDraw.STATE_COLORS[(Integer) s[0]], false);
     }
 }

@@ -85,7 +85,7 @@ public class GuiBattery extends NRScreen<ContainerBattery> {
     @Override
     protected void drawGuiContainerForegroundLayer(int mouseX, int mouseY) {
         String title = I18n.get(c.isCreative() ? "block.newreactors.creative_battery" : "block.newreactors.battery");
-        drawString(title, 8, 7, 0x404040);
+        drawStringFit(title, 8, 7, 136, 0x404040, false); // barre claire x 6..145
         int tx = 33, ty = 25, line = 11;
         if (c.isCreative()) {
             row(I18n.get("gui.newreactors.battery.charge"), I18n.get("gui.newreactors.battery.infinite"), tx, ty);
@@ -107,7 +107,7 @@ public class GuiBattery extends NRScreen<ContainerBattery> {
         } else {
             eta = I18n.get(c.getEnergy() > 0 ? "gui.newreactors.battery.idle" : "gui.newreactors.battery.no_source");
         }
-        drawString(eta, tx, ty + 3 * line + 4, GuiDraw.STATE_COLORS[state()]);
+        drawStringFit(eta, tx, ty + 3 * line + 4, W - tx - 12, GuiDraw.STATE_COLORS[state()], false);
     }
 
     private void row(String label, String value, int x, int y) {

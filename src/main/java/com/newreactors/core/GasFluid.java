@@ -13,7 +13,8 @@ import net.neoforged.neoforge.fluids.BaseFlowingFluid;
 
 /**
  * Gaz : écoulement inversé, comme {@code BlockFluidClassic} à densité négative en 1.10.2.
- * Le gaz monte en colonne jusqu'au premier obstacle puis s'étale sous le plafond en perdant un niveau par bloc.
+ * Le gaz monte en colonne jusqu'au premier obstacle puis s'étale sous le plafond en perdant un niveau par bloc ;
+ * seule la cellule bloquée par un plafond s'étale (pas de nappe au sol ni le long de la colonne).
  * Pas de création de source, pas de recherche de pente.
  */
 public final class GasFluid {
@@ -54,6 +55,8 @@ public final class GasFluid {
             to.apply(level, up, upState, Direction.UP, rising);
             return;
         }
+        // colonne déjà montée : rien ne s'étale sous elle (ni au sol, ni à mi-hauteur)
+        if (level.getFluidState(up).getType().isSame(f)) return;
         int amount = state.getValue(BaseFlowingFluid.FALLING) ? 7 : state.getAmount() - dropOff;
         if (amount <= 0) return;
         FluidState side = f.getFlowing(amount, false);

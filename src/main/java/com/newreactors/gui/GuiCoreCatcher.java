@@ -57,7 +57,7 @@ public class GuiCoreCatcher extends NRScreen<ContainerCoreCatcher> {
 
     @Override
     protected void drawGuiContainerForegroundLayer(int mouseX, int mouseY) {
-        drawString(I18n.get("block.newreactors.core_catcher"), 8, 7, 0x404040);
+        drawStringFit(I18n.get("block.newreactors.core_catcher"), 8, 7, 136, 0x404040, false);
         row(t("corium"), c.coriumCount() + " / " + ReactorAuxRules.CATCHER_SLOTS * 64, TY);
         row(t("heat"), c.isLinked() ? String.format("%.1f %%", c.getHeat10() / 10.0) : "-", TY + LINE);
         row(t("core_temp"), c.isLinked() ? c.getTemp() + " °C" : "-", TY + 2 * LINE);
@@ -66,7 +66,7 @@ public class GuiCoreCatcher extends NRScreen<ContainerCoreCatcher> {
         else if (c.coriumCount() == 0) msg = t("catcher_ready");
         else if (c.canExtract()) msg = t("corium_extractable");
         else msg = t("corium_cooling", (int) ReactorAuxRules.CORIUM_EXTRACT_MAX_HEAT);
-        drawString(trim(msg, W - TX - 10), TX, TY + 3 * LINE + 2, GuiDraw.STATE_COLORS[state()]);
+        drawStringFit(msg, TX, TY + 3 * LINE + 2, W - TX - 10, GuiDraw.STATE_COLORS[state()], false);
         drawString(I18n.get("container.inventory"), 7, ContainerCoreCatcher.INV_TOP - 10, 0x383838);
     }
 

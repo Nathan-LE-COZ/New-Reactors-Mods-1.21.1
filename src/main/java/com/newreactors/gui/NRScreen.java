@@ -93,6 +93,30 @@ public abstract class NRScreen<M extends NRMenu> extends AbstractContainerScreen
 
     protected int width(String s) { return font.width(s); }
 
+    /**
+     * Texte limité à maxW pixels : réduit (jusqu'à 60 %) puis coupé s'il dépasse encore, centré verticalement sur la
+     * ligne d'origine. rightX : bord droit si alignRight (états à côté d'une LED), sinon bord gauche.
+     */
+    protected void drawStringFit(String s, int x, int y, int maxW, int color, boolean alignRight) {
+        int w = width(s);
+        if (w <= maxW) {
+            drawString(s, alignRight ? x - w : x, y, color);
+            return;
+        }
+        float k = Math.max(0.6f, maxW / (float) w);
+        if (w * k > maxW) {
+            s = trim(s, (int) (maxW / k));
+            w = width(s);
+        }
+        var pose = GuiDraw.G.pose();
+        pose.pushPose();
+        float dy = (font.lineHeight - font.lineHeight * k) / 2f;
+        pose.translate(alignRight ? x - w * k : x, y + dy, 0);
+        pose.scale(k, k, 1f);
+        drawString(s, 0, 0, color);
+        pose.popPose();
+    }
+
     protected String trim(String s, int w) { return font.plainSubstrByWidth(s, w); }
 
     protected void drawHoveringText(List<String> lines, int x, int y) {

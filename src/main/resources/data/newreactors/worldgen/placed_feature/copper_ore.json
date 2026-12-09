@@ -2,23 +2,8 @@
   "feature": "newreactors:copper_ore",
   "placement": [
     {
-      "type": "minecraft:count",
-      "count": 6
-    },
-    {
-      "type": "minecraft:in_square"
-    },
-    {
-      "type": "minecraft:height_range",
-      "height": {
-        "type": "minecraft:uniform",
-        "min_inclusive": {
-          "absolute": 0
-        },
-        "max_inclusive": {
-          "absolute": 64
-        }
-      }
+      "type": "newreactors:config_ore",
+      "ore": "copper_ore"
     },
     {
       "type": "minecraft:biome"

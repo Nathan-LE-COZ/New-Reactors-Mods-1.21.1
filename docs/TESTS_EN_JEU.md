@@ -5,9 +5,12 @@ Pour chaque bug : étape, ce qui était attendu, ce qui s'est passé, capture, e
 
 ## 0. Préparation
 
-- Instance **Forge 1.10.2-12.18.3.2511**, Java 8. Jar : `build/libs/` → dossier `mods/`
+- Instance **NeoForge 21.1.x (MC 1.21.1)**, Java 21. Jar : `build/libs/` → dossier `mods/`
   (ou `./gradlew runClient` depuis le repo).
-- Recommandé : JEI 1.10.2 (recettes), un mod de tuyaux/réservoirs fluides et de câbles FE pour les étapes 6–7.
+- Pré-check automatique : `./gradlew runGameTestServer` (9 GameTests : recettes, pose de tous les blocs,
+  gaz, minerais via config, MK1 formé/cassé, broyeur, réservoir qui garde son fluide, liquide qui coule).
+- Recommandé : JEI 1.21.1 (recettes), un mod de tuyaux/réservoirs fluides et de câbles FE pour les étapes 6–7.
+- Config minerais : `config/newreactors-common.toml`, section `worldgen.<minerai>`.
 - Monde **créatif**, triche activée, sauvegarde de secours avant l'étape 9.
 
 ## 1. Chargement

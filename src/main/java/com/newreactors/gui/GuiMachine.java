@@ -104,7 +104,7 @@ public class GuiMachine extends NRScreen<ContainerMachine> {
 
     @Override
     protected void drawGuiContainerForegroundLayer(int mouseX, int mouseY) {
-        drawString(I18n.get("gui.newreactors.machine." + type.id), 18, 6, 0xFFFFFF);
+        drawStringFit(I18n.get("gui.newreactors.machine." + type.id), 18, 6, purex ? 125 : 120, 0xFFFFFF, false); // titre x 13..140 (PUREX 145)
         String pct = String.format("%.0f %%", container.getProgressFraction() * 100);
         int st = Math.max(0, Math.min(3, container.getStatusOrdinal()));
         if (purex) {
@@ -121,8 +121,8 @@ public class GuiMachine extends NRScreen<ContainerMachine> {
 
     private void drawPurexForeground(String progress, int state) {
         String status = I18n.get("gui.newreactors.state." + state);
-        drawString(status, GuiLayouts.P_LED_X - 4 - width(status),
-                6, GuiDraw.STATE_COLORS[state]);
+        // case sombre de l'état : x 162..203 de la texture PUREX, LED comprise
+        drawStringFit(status, GuiLayouts.P_LED_X - 4, 6, GuiLayouts.P_LED_X - 4 - 164, GuiDraw.STATE_COLORS[state], true);
         drawString(I18n.get("gui.newreactors.io.input"), 12, 25, 0x8BBDFF);
         drawString(I18n.get("gui.newreactors.io.outputs"), 99, 23, 0xF2BC64);
         centered(progress, 66, 46, GuiDraw.VALUE);

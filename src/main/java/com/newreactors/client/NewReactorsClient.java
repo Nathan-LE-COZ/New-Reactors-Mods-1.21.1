@@ -22,6 +22,11 @@ import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.event.RegisterSpriteSourceTypesEvent;
 import net.minecraft.client.renderer.texture.atlas.SpriteSourceType;
 import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
+import com.mojang.blaze3d.vertex.VertexConsumer;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.BlockAndTintGetter;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.FluidState;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import net.neoforged.neoforge.common.NeoForge;
 
@@ -55,9 +60,14 @@ public final class NewReactorsClient {
         for (NRFluid f : ModFluids.DEFS) {
             ResourceLocation still = Registration.rl("block/fluids/" + f.name + "_still");
             ResourceLocation flow = Registration.rl("block/fluids/" + f.name + "_flow");
+            GasRenderer gas = f.gaseous ? new GasRenderer(still, flow) : null;
             e.registerFluidType(new IClientFluidTypeExtensions() {
                 @Override public ResourceLocation getStillTexture() { return still; }
                 @Override public ResourceLocation getFlowingTexture() { return flow; }
+                @Override
+                public boolean renderFluid(FluidState s, BlockAndTintGetter level, BlockPos pos, VertexConsumer vc, BlockState bs) {
+                    return gas != null && gas.render(s, level, pos, vc);
+                }
             }, f.type);
         }
     }

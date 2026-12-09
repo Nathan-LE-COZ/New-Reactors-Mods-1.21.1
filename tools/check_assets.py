@@ -144,6 +144,38 @@ for p in glob.glob(A + '/textures/**/*.png', recursive=True):
     if r.startswith(('block/', 'item/')) and (w & (w - 1) or (hh % w and not os.path.isfile(meta))):
         warn(f'dimensions suspectes {w}x{hh} textures/{r}.png')
 
+# ---- couche de rendu : texture à pixels transparents sur un cube plein sans render_type = trous noirs ----
+try:
+    from PIL import Image
+except ImportError:
+    Image = None
+    warn('Pillow absent : contrôle render_type ignoré (pip install pillow)')
+FULL_CUBES = {'minecraft:block/cube_all', 'minecraft:block/cube_column', 'minecraft:block/orientable',
+              'minecraft:block/cube', 'minecraft:block/cube_bottom_top'}
+def has_alpha(ref):
+    if Image is None or not ref.startswith('newreactors:'): return False
+    p = os.path.join(A, 'textures', ref.split(':', 1)[1] + '.png')
+    if not os.path.isfile(p): return False
+    im = Image.open(p).convert('RGBA')
+    return im.getextrema()[3][0] < 255
+def render_info(ref, depth=0):
+    p = os.path.join(A, 'models', ref.split(':', 1)[1] + '.json')
+    if depth > 8 or not os.path.isfile(p): return None, None, {}
+    j = jload(p) or {}
+    par = j.get('parent', '')
+    par = par if ':' in par else 'minecraft:' + par
+    rt, root, tex = (None, par, {})
+    if par.startswith('newreactors:'): rt, root, tex = render_info(par, depth + 1)
+    return j.get('render_type', rt), root, {**tex, **j.get('textures', {})}
+for b in all_blocks - set(fluids):
+    p = os.path.join(A, 'blockstates', b + '.json')
+    if not os.path.isfile(p): continue
+    for m in set(re.findall(r'"model"\s*:\s*"(newreactors:[a-z0-9_/]+)"', open(p, encoding='utf8').read())):
+        rt, root, tex = render_info(m)
+        if rt or root not in FULL_CUBES: continue
+        bad = [v for v in tex.values() if not v.startswith('#') and has_alpha(v)]
+        if bad: err(f'render_type manquant (texture transparente sur cube plein) : {m} {bad[:2]}')
+
 # ---- sons ----
 snd = jload(os.path.join(A, 'sounds.json')) or {}
 for ev, d in snd.items():
