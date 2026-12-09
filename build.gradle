@@ -33,6 +33,12 @@ neoForge {
             type = "gameTestServer"
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
         }
+        // GameTests avec les mods de transport d'ATM10 (jars : python3 tools/fetch_atm10_mods.py → run/compat/mods ; ./gradlew runCompatGameTestServer)
+        compatGameTestServer {
+            type = "gameTestServer"
+            gameDirectory = project.file('run/compat')
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        }
         data {
             data()
             programArguments.addAll '--mod', project.mod_id, '--all', '--output', file('src/generated/resources/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath()

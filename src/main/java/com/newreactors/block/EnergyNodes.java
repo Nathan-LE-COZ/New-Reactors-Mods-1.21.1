@@ -51,6 +51,28 @@ public final class EnergyNodes {
 
     private EnergyNodes() {}
 
+    /** Rôle du bloc en {@code pos}, BlockEntity ou non (tuyaux Pipez sans réglage, câbles sans BE...). */
+    public static Node classify(Level w, BlockPos pos) {
+        if (w == null || pos == null || !w.isLoaded(pos)) return null;
+        BlockEntity te = w.getBlockEntity(pos);
+        if (te != null) return classify(te);
+        return hasEnergyCap(w, pos) ? Node.CONSUMER : null;
+    }
+
+    /**
+     * Rôle de celui qui nous envoie de l'énergie par la face donnant sur {@code pos}. Un bloc d'un autre mod sans
+     * capability visible (ex. tuyau Pipez non réglé, qui livre depuis son extracteur distant) compte comme réseau
+     * externe ; nos propres blocs gardent leur rôle, donc la chaîne turbine → alternateur → sous-station reste imposée.
+     */
+    public static Node sender(Level w, BlockPos pos) {
+        Node n = classify(w, pos);
+        if (n != null || w == null || pos == null || !w.isLoaded(pos)) return n;
+        BlockState s = w.getBlockState(pos);
+        if (s.isAir()) return null;
+        var key = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(s.getBlock());
+        return key.getNamespace().equals(NewReactors.MODID) || key.getNamespace().equals("minecraft") ? null : Node.CONSUMER;
+    }
+
     /** null si le bloc ne participe pas à l'énergie. */
     public static Node classify(BlockEntity te) {
         if (te == null) return null;
@@ -69,7 +91,20 @@ public final class EnergyNodes {
             if (!(b instanceof PowerBlock)) return null;
             return ((PowerBlock) b).getRole() == PowerBlock.Role.ALTERNATOR ? Node.ALTERNATOR : Node.SUBSTATION;
         }
-        if (te.getLevel() != null && Caps.energy(te.getLevel(), te.getBlockPos(), null) != null) return Node.CONSUMER;
-        return null;
+        return hasForeignEnergy(te) ? Node.CONSUMER : null;
+    }
+
+    /**
+     * Bloc FE d'un autre mod. Beaucoup de câbles (Powah, Modern Dynamics, Pipez...) n'exposent l'énergie
+     * que par face, jamais côté null : on teste donc aussi les six faces.
+     */
+    private static boolean hasForeignEnergy(BlockEntity te) {
+        return te.getLevel() != null && hasEnergyCap(te.getLevel(), te.getBlockPos());
+    }
+
+    private static boolean hasEnergyCap(Level w, BlockPos pos) {
+        if (Caps.energy(w, pos, null) != null) return true;
+        for (Direction d : Direction.values()) if (Caps.energy(w, pos, d) != null) return true;
+        return false;
     }
 }

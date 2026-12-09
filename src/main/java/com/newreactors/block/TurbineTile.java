@@ -89,8 +89,8 @@ public class TurbineTile extends NRTile implements com.newreactors.gui.InfoTile 
         for (Direction f : Direction.values()) {
             if (condensed >= mb) break;
             BlockEntity te = w.getBlockEntity(getBlockPos().relative(f));
-            if (te == null || te instanceof TurbineTile || te instanceof ReactorTile || te instanceof ReactorPortTile) continue;
-            IFluidHandler h = Caps.fluid(te.getLevel(), te.getBlockPos(), f.getOpposite());
+            if (te instanceof TurbineTile || te instanceof ReactorTile || te instanceof ReactorPortTile) continue;
+            IFluidHandler h = Caps.fluid(w, getBlockPos().relative(f), f.getOpposite());
             if (h != null && mb > condensed) condensed += h.fill(new FluidStack(ModFluids.EXHAUST_STEAM, mb - condensed), FluidAction.EXECUTE);
         }
         lastCondensed = condensed;
@@ -110,9 +110,9 @@ public class TurbineTile extends NRTile implements com.newreactors.gui.InfoTile 
         int remaining = rf;
         for (Direction f : Direction.values()) {
             if (remaining <= 0) break;
-            BlockEntity te = w.getBlockEntity(getBlockPos().relative(f));
-            if (te == null || !EnergyRoute.canFeed(EnergyRoute.Node.TURBINE, EnergyNodes.classify(te))) continue;
-            IEnergyStorage target = Caps.energy(te.getLevel(), te.getBlockPos(), f.getOpposite());
+            BlockPos np = getBlockPos().relative(f);
+            if (!EnergyRoute.canFeed(EnergyRoute.Node.TURBINE, EnergyNodes.classify(w, np))) continue;
+            IEnergyStorage target = Caps.energy(w, np, f.getOpposite());
             if (target != null) {
                 remaining -= target.receiveEnergy(remaining, false);
             }

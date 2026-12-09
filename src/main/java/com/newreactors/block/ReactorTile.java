@@ -551,8 +551,8 @@ public class ReactorTile extends NRTile implements com.newreactors.gui.InfoTile 
             BlockPos n = port.relative(f);
             if (!w.isLoaded(n)) continue;
             BlockEntity te = w.getBlockEntity(n);
-            if (te == null || te instanceof ReactorTile || te instanceof ReactorPortTile) continue;
-            IFluidHandler h = Caps.fluid(te.getLevel(), te.getBlockPos(), f.getOpposite());
+            if (te instanceof ReactorTile || te instanceof ReactorPortTile) continue;
+            IFluidHandler h = Caps.fluid(w, n, f.getOpposite());
             if (h == null) continue;
             int filled = h.fill(s.copy(), FluidAction.EXECUTE);
             if (filled > 0) steam.drainInternal(filled, true);
@@ -645,8 +645,8 @@ public class ReactorTile extends NRTile implements com.newreactors.gui.InfoTile 
             BlockPos n = port.relative(f);
             if (!w.isLoaded(n)) continue;
             BlockEntity te = w.getBlockEntity(n);
-            if (te == null || te instanceof ReactorTile || te instanceof ReactorPortTile) continue;
-            IFluidHandler h = Caps.fluid(te.getLevel(), te.getBlockPos(), f.getOpposite());
+            if (te instanceof ReactorTile || te instanceof ReactorPortTile) continue;
+            IFluidHandler h = Caps.fluid(w, n, f.getOpposite());
             if (h == null) continue;
             int filled = h.fill(s.copyWithAmount(Math.min(s.getAmount(), 200)), FluidAction.EXECUTE);
             if (filled > 0) { nebriumOut.drainInternal(filled, true); setChanged(); }
@@ -720,10 +720,10 @@ public class ReactorTile extends NRTile implements com.newreactors.gui.InfoTile 
                 BlockPos n = port.relative(f);
                 if (!w.isLoaded(n)) continue;
                 BlockEntity te = w.getBlockEntity(n);
-                if (te == null || te instanceof ReactorTile || te instanceof ReactorPortTile) continue;
+                if (te instanceof ReactorTile || te instanceof ReactorPortTile) continue;
                 if (!com.newreactors.sim.power.EnergyRoute.canFeed(com.newreactors.sim.power.EnergyRoute.Node.ALTERNATOR,
-                        EnergyNodes.classify(te))) continue;
-                IEnergyStorage target = Caps.energy(te.getLevel(), te.getBlockPos(), f.getOpposite());
+                        EnergyNodes.classify(w, n))) continue;
+                IEnergyStorage target = Caps.energy(w, n, f.getOpposite());
                 if (target != null) sent += target.receiveEnergy(budget - sent, simulate);
             }
         }
@@ -745,8 +745,8 @@ public class ReactorTile extends NRTile implements com.newreactors.gui.InfoTile 
         for (Direction f : Direction.values()) {
             if (!faceOk(faceSteam, f)) continue;
             BlockEntity te = w.getBlockEntity(getBlockPos().relative(f));
-            if (te == null || te instanceof ReactorTile) continue;
-            IFluidHandler h = Caps.fluid(te.getLevel(), te.getBlockPos(), f.getOpposite());
+            if (te instanceof ReactorTile) continue;
+            IFluidHandler h = Caps.fluid(w, getBlockPos().relative(f), f.getOpposite());
             if (h == null) continue;
             int filled = h.fill(s.copy(), FluidAction.EXECUTE);
             if (filled > 0) steam.drainInternal(filled, true);

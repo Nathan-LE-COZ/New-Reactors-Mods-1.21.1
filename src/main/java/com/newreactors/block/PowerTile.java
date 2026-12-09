@@ -109,10 +109,10 @@ public class PowerTile extends NRTile implements com.newreactors.gui.InfoTile {
         int remaining = rf;
         for (Direction f : Direction.values()) {
             if (remaining <= 0) break;
-            BlockEntity te = w.getBlockEntity(getBlockPos().relative(f));
+            BlockPos np = getBlockPos().relative(f);
             // alternateur -> sous-station (collée ou par ligne HT) ; sous-station -> réseau BT, batteries, machines
-            if (!EnergyRoute.canFeed(node(role), EnergyNodes.classify(te))) continue;
-            IEnergyStorage target = Caps.energy(te.getLevel(), te.getBlockPos(), f.getOpposite());
+            if (!EnergyRoute.canFeed(node(role), EnergyNodes.classify(w, np))) continue;
+            IEnergyStorage target = Caps.energy(w, np, f.getOpposite());
             if (target != null) remaining -= target.receiveEnergy(remaining, false);
         }
         return remaining;
@@ -151,8 +151,7 @@ public class PowerTile extends NRTile implements com.newreactors.gui.InfoTile {
         if (facing == null || getLevel() == null) return true;
         PowerBlock self = block();
         if (self == null) return false;
-        BlockEntity n = getLevel().getBlockEntity(getBlockPos().relative(facing));
-        return EnergyRoute.canFeed(EnergyNodes.classify(n), node(self.getRole()));
+        return EnergyRoute.canFeed(EnergyNodes.classify(getLevel(), getBlockPos().relative(facing)), node(self.getRole()));
     }
 
     @Override

@@ -49,9 +49,10 @@ outils Nébrium : tag `newreactors:incorrect_for_nebrium_tool`.
 
 - [x] Compilation, 134 tests JUnit verts, chargement du mod (run `data`) sans erreur
 - [x] Audit statique assets/data (`tools/check_assets.py`) : 0 erreur (modèles, textures, lang, sons, tags, recettes, loot)
-- [x] 9 GameTests verts (`./gradlew runGameTestServer`) : recettes/tags, pose des 84 blocs, gaz (colonne + nappe, rien au sol), minerais via config (veine + placement), MK1 formé puis cassé, broyeur, réservoir qui garde son fluide, liquide
+- [x] 10 GameTests verts (`./gradlew runGameTestServer`) : recettes/tags, contrat des capabilities (868 handlers, toutes faces), pose des 84 blocs, gaz (colonne + nappe, rien au sol), minerais via config (veine + placement), MK1 formé puis cassé, broyeur, réservoir qui garde son fluide, liquide
 - [x] Client (Xvfb) : chargement sans erreur de modèle/texture, 173 icônes rendues ; MK1/2/3 formés, gaz, verre/réservoirs transparents, toutes les GUI ouvertes au clic droit, manuel — captures `docs/captures_1_21_1/`
 - [x] Blocs, BE, menus, écrans, renderers, manuel, radioprotection, équipement Nébrium, 132 recettes
+- [x] **Compatibilité ATM10** : 31 GameTests verts avec les jars exacts du pack (`./gradlew runCompatGameTestServer`) — câbles/tuyaux Mekanism, Pipez, EnderIO, Powah, Modern Dynamics, Immersive Engineering ; Almost Unified ; uranium des autres mods — `docs/compat/ATM10.md`
 - [ ] **Validation en jeu manuelle** (réacteur en marche avec combustible, chaîne vapeur/électricité) — checklist `docs/TESTS_EN_JEU.md`
 - [ ] Équilibrage après tests
 
@@ -68,6 +69,13 @@ Vérifications sans lancer le jeu :
 ```bash
 python3 tools/check_assets.py
 ./gradlew runGameTestServer
+```
+
+Compatibilité ATM10 (télécharge 15 jars du pack, vérifiés par SHA-1, dans `run/compat/mods`) :
+
+```bash
+python3 tools/fetch_atm10_mods.py
+./gradlew runCompatGameTestServer
 ```
 
 Contenu généré (lang, modèles, blockstates, loot, tags, worldgen, `ModItems`/`ModBlocks`/`ModFluids`) :
@@ -87,6 +95,8 @@ Ne pas éditer à la main les fichiers générés : modifier `tools/gen_content.
 | `docs/GUI_STYLE.md` | Charte GUI (palette, grille, composants, réacteur) |
 | `docs/gui/mockups/` | Maquettes générées (`tools/gui_mockup.py`) |
 | `docs/TESTS_EN_JEU.md` | Checklist de validation en jeu, étape par étape |
+| `docs/compat/ATM10.md` | Compatibilité All The Mods 10 : câbles/tuyaux testés, règles, unification |
+| `docs/compat/ATM10_MODLIST.md` | Liste des 497 mods d'ATM10 v8.7 (+ `atm10_modlist.json` brut) |
 | [Notes pour ChatGPT et Claude](docs/NOTE_MODIFICATIONS_IA.md) | Historique des modifications et vérifications à reprendre |
 | `textures_ia/` + `tools/import_folder.py` | Dépôt des images IA et import en lot |
 | `docs/TEXTURES_PROMPTS.md` | Prompts d'images pour les 155 textures + import (`tools/import_texture.py`) |

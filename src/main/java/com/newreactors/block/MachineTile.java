@@ -357,7 +357,7 @@ public class MachineTile extends NRTile {
     private boolean canRun(MachineType type, Tier tier) {
         switch (type) {
             case CRUSHER:
-                return (isStack(items.getStackInSlot(0), ModItems.RAW_URANINITE)
+                return (items.getStackInSlot(0).is(CRUSHABLE_URANIUM)
                         || isStack(items.getStackInSlot(0), ModItems.RAW_NEBRIUM))
                         && canInsertSlot(1, crusherOut(tier));
             case FOUNDRY: {
@@ -599,6 +599,10 @@ public class MachineTile extends NRTile {
         FluidStack s = tank.getFluid();
         return !s.isEmpty() && s.getFluid() == fluid && s.getAmount() >= amount;
     }
+
+    /** Entrée uranium du broyeur : uraninite du mod + c:raw_materials/uraninite et c:raw_materials/uranium. */
+    public static final net.minecraft.tags.TagKey<Item> CRUSHABLE_URANIUM =
+            net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, Registration.rl("crushable_uranium"));
 
     private static boolean isStack(ItemStack in, Item item) {
         return !in.isEmpty() && in.getItem() == item;

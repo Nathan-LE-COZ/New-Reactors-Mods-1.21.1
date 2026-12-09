@@ -133,14 +133,14 @@ public class ConduitBlock extends NRTileBlock {
         BlockState s = g.getBlockState(n);
         if (s.getBlock() instanceof ConduitBlock c) return c.kind == kind;
         BlockEntity te = g.getBlockEntity(n);
-        if (te == null || !(g instanceof Level w)) return false;
+        if (!(g instanceof Level w)) return false;
         if (kind.isFluid()) return Caps.fluid(w, n, f.getOpposite()) != null;
         if (kind == Kind.ITEM && te instanceof ItemExtractorTile) {
             // le câble ne se raccorde qu'au manchon arrière de l'extracteur
             return s.getBlock() instanceof ItemExtractorBlock && s.getValue(ItemExtractorBlock.FACING) == f;
         }
         if (kind == Kind.ITEM) return Caps.items(w, n, f.getOpposite()) != null;
-        Node other = EnergyNodes.classify(te);
+        Node other = EnergyNodes.classify(w, n);
         return other != null && (EnergyRoute.canFeed(other, kind.node) || EnergyRoute.canFeed(kind.node, other));
     }
 

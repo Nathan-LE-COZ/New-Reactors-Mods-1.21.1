@@ -138,7 +138,7 @@ public class ConduitTile extends NRTile {
         ConduitBlock.Kind kind = getKind();
         if (w == null || w.isClientSide || kind == null || kind.node == null || amount <= 0 || depth > 0) return 0;
         BlockPos srcPos = from == null ? null : getBlockPos().relative(from);
-        Node source = srcPos == null ? Node.CONSUMER : EnergyNodes.classify(w.getBlockEntity(srcPos));
+        Node source = srcPos == null ? Node.CONSUMER : EnergyNodes.sender(w, srcPos);
         if (!EnergyRoute.canFeed(source, kind.node)) return 0;
         List<Endpoint> list = endpoints();
         if (list.isEmpty()) return 0;
@@ -149,8 +149,7 @@ public class ConduitTile extends NRTile {
             for (int i = 0; i < list.size() && sent < amount; i++) {
                 Endpoint e = list.get((start + i) % list.size());
                 if (e.pos.equals(srcPos)) continue;
-                BlockEntity te = w.getBlockEntity(e.pos);
-                if (te == null || !EnergyRoute.canDeliver(source, kind.node, EnergyNodes.classify(te))) continue;
+                if (!EnergyRoute.canDeliver(source, kind.node, EnergyNodes.classify(w, e.pos))) continue;
                 IEnergyStorage target = Caps.energy(w, e.pos, e.side);
                 if (target != null) sent += target.receiveEnergy(amount - sent, simulate);
             }

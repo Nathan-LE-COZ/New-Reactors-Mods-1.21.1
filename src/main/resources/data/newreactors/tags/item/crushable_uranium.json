@@ -1,0 +1,13 @@
+{
+  "values": [
+    "newreactors:raw_uraninite",
+    {
+      "id": "#c:raw_materials/uraninite",
+      "required": false
+    },
+    {
+      "id": "#c:raw_materials/uranium",
+      "required": false
+    }
+  ]
+}

@@ -112,8 +112,8 @@ public class ReactorPortTile extends NRTile {
         if (reactor() == null) return;
         for (Direction f : Direction.values()) {
             BlockEntity te = w.getBlockEntity(getBlockPos().relative(f));
-            if (te == null || te instanceof ReactorTile || te instanceof ReactorPortTile) continue;
-            IItemHandler target = Caps.items(te.getLevel(), te.getBlockPos(), f.getOpposite());
+            if (te instanceof ReactorTile || te instanceof ReactorPortTile) continue;
+            IItemHandler target = Caps.items(w, getBlockPos().relative(f), f.getOpposite());
             if (target == null) continue;
             for (int i = 0; i < fuelOut.getSlots(); i++) {
                 ItemStack one = fuelOut.extractItem(i, 1, true);
@@ -122,6 +122,39 @@ public class ReactorPortTile extends NRTile {
                 ItemHandlerHelper.insertItem(target, fuelOut.extractItem(i, 1, false), false);
             }
         }
+    }
+
+    /**
+     * Vues stables renvoyées aux tuyaux : NeoForge met les capabilities en cache (BlockCapabilityCache des
+     * Mekanism, Pipez, AE2...), donc on ne renvoie jamais directement un handler du contrôleur, qui peut être
+     * déchargé puis recréé : chaque appel retrouve le contrôleur courant.
+     */
+    private final IItemHandler accessView = new IItemHandler() {
+        private IItemHandler d() { ReactorTile r = reactor(); return r == null ? EmptyItemHandler.INSTANCE : r.getFuelHandler(); }
+        @Override public int getSlots() { return d().getSlots(); }
+        @Override public ItemStack getStackInSlot(int slot) { return d().getStackInSlot(slot); }
+        @Override public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) { return d().insertItem(slot, stack, simulate); }
+        @Override public ItemStack extractItem(int slot, int amount, boolean simulate) { return d().extractItem(slot, amount, simulate); }
+        @Override public int getSlotLimit(int slot) { return d().getSlotLimit(slot); }
+        @Override public boolean isItemValid(int slot, ItemStack stack) { return d().isItemValid(slot, stack); }
+    };
+
+    private final IFluidHandler nebriumInView = delegate(true), nebriumOutView = delegate(false);
+
+    private IFluidHandler delegate(boolean in) {
+        return new IFluidHandler() {
+            private IFluidHandler d() {
+                ReactorTile r = reactor();
+                return r == null ? EMPTY_FLUID : in ? r.getNebriumInHandler() : r.getNebriumOutHandler();
+            }
+            @Override public int getTanks() { return d().getTanks(); }
+            @Override public FluidStack getFluidInTank(int tank) { return d().getFluidInTank(tank); }
+            @Override public int getTankCapacity(int tank) { return d().getTankCapacity(tank); }
+            @Override public boolean isFluidValid(int tank, FluidStack stack) { return d().isFluidValid(tank, stack); }
+            @Override public int fill(FluidStack resource, FluidAction action) { return d().fill(resource, action); }
+            @Override public FluidStack drain(FluidStack resource, FluidAction action) { return d().drain(resource, action); }
+            @Override public FluidStack drain(int maxDrain, FluidAction action) { return d().drain(maxDrain, action); }
+        };
     }
 
     /** Port non relié : aucun réservoir. */
@@ -178,7 +211,7 @@ public class ReactorPortTile extends NRTile {
                 public int receiveEnergy(int maxReceive, boolean simulate) {
                     ReactorTile r = reactor();
                     if (r == null || side == null || maxReceive <= 0) return 0;
-                    EnergyRoute.Node src = EnergyNodes.classify(getLevel().getBlockEntity(getBlockPos().relative(side)));
+                    EnergyRoute.Node src = EnergyNodes.classify(getLevel(), getBlockPos().relative(side));
                     if (src != EnergyRoute.Node.TURBINE && src != EnergyRoute.Node.SHAFT) return 0;
                     return r.deliverPower(maxReceive, simulate);
                 }
@@ -195,10 +228,7 @@ public class ReactorPortTile extends NRTile {
     @Override
     public IItemHandler itemCap(@Nullable Direction side) {
         ReactorPortBlock.Kind k = getKind();
-        if (k == ReactorPortBlock.Kind.ACCESS) {
-            ReactorTile r = reactor();
-            return r == null ? EmptyItemHandler.INSTANCE : r.getFuelHandler();
-        }
+        if (k == ReactorPortBlock.Kind.ACCESS) return accessView;
         if (k == ReactorPortBlock.Kind.FUEL_IN) return fuelIn;
         if (k == ReactorPortBlock.Kind.FUEL_OUT) return fuelOut;
         return null;
@@ -207,14 +237,8 @@ public class ReactorPortTile extends NRTile {
     @Override
     public IFluidHandler fluidCap(@Nullable Direction side) {
         ReactorPortBlock.Kind k = getKind();
-        if (k == ReactorPortBlock.Kind.NEBRIUM) {
-            ReactorTile r = reactor();
-            return r == null ? EMPTY_FLUID : r.getNebriumInHandler();
-        }
-        if (k == ReactorPortBlock.Kind.NEBRIUM_OUT) {
-            ReactorTile r = reactor();
-            return r == null ? EMPTY_FLUID : r.getNebriumOutHandler();
-        }
+        if (k == ReactorPortBlock.Kind.NEBRIUM) return nebriumInView;
+        if (k == ReactorPortBlock.Kind.NEBRIUM_OUT) return nebriumOutView;
         if (k == ReactorPortBlock.Kind.WATER || k == ReactorPortBlock.Kind.STEAM) return fluid;
         return null;
     }

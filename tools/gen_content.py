@@ -463,6 +463,13 @@ def gen_data():
         wj(f"{ns}/tags/block/{path}.json", {"replace": False, "values": vals})
     # Combustible accepté par les ports (assemblages), utile aux autres mods
     wj(f"{MODID}/tags/item/fuel_assemblies.json", {"values": [f"{MODID}:uo2_fuel_assembly", f"{MODID}:mox_fuel_assembly"]})
+    # vapeur propre utilisable par les turbines/générateurs d'autres mods (tag commun)
+    wj("c/tags/fluid/steam.json", {"replace": False, "values": [f"{MODID}:clean_steam"]})
+    # broyeur : uraninite du mod + uranium brut des autres mods (All The Ores, Mekanism, Powah...) via les tags c:
+    wj(f"{MODID}/tags/item/crushable_uranium.json", {"values": [
+        f"{MODID}:raw_uraninite",
+        {"id": "#c:raw_materials/uraninite", "required": False},
+        {"id": "#c:raw_materials/uranium", "required": False}]})
 
     # Génération des minerais : configured_feature + placed_feature + biome_modifier (datapack, modifiable)
     # Réglages (filons/chunk, taille, Y min, Y max) lus dans config/newreactors-common.toml (NRConfig) :

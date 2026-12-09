@@ -164,8 +164,8 @@ public class CondenserTile extends NRTile implements com.newreactors.gui.InfoTil
         for (Direction f : Direction.values()) {
             if (water.getFluidAmount() <= 0) return;
             BlockEntity te = w.getBlockEntity(getBlockPos().relative(f));
-            if (te == null || te instanceof TurbineTile || te instanceof CondenserTile) continue;
-            IFluidHandler h = Caps.fluid(te.getLevel(), te.getBlockPos(), f.getOpposite());
+            if (te instanceof TurbineTile || te instanceof CondenserTile) continue;
+            IFluidHandler h = Caps.fluid(w, getBlockPos().relative(f), f.getOpposite());
             if (h == null) continue;
             int filled = h.fill(new FluidStack(ModFluids.DEMINERALIZED_WATER, water.getFluidAmount()), FluidAction.EXECUTE);
             if (filled > 0) water.drainInternal(filled, true);
@@ -178,8 +178,8 @@ public class CondenserTile extends NRTile implements com.newreactors.gui.InfoTil
             int room = cooling.getCapacity() - cooling.getFluidAmount();
             if (room <= 0) return;
             BlockEntity te = w.getBlockEntity(getBlockPos().relative(f));
-            if (te == null || te instanceof TurbineTile || te instanceof CondenserTile) continue;
-            IFluidHandler h = Caps.fluid(te.getLevel(), te.getBlockPos(), f.getOpposite());
+            if (te instanceof TurbineTile || te instanceof CondenserTile) continue;
+            IFluidHandler h = Caps.fluid(w, getBlockPos().relative(f), f.getOpposite());
             if (h == null) continue;
             FluidStack got = h.drain(new FluidStack(Fluids.WATER, Math.min(room, PULL_PER_TICK)), FluidAction.EXECUTE);
             if (!got.isEmpty()) cooling.fill(got, true);

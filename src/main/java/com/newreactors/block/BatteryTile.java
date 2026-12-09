@@ -64,6 +64,20 @@ public class BatteryTile extends NRTile {
     /** Flux du dernier tick complet (RF/t), pour le GUI. */
     private int accIn, accOut, lastIn, lastOut;
 
+    /**
+     * Câbles d'autres mods seulement — sens de chaque face, déduit du trafic : une face qui vient d'alimenter la batterie est une entrée
+     * (on n'y renvoie rien), une face où la batterie vient de pousser est une sortie (on n'en accepte rien).
+     * Évite le va-et-vient avec les câbles d'autres mods (Mekanism, Powah, Pipez...) qui livrent à tous leurs voisins.
+     */
+    static final int FACE_HOLD_TICKS = 20;
+    private final long[] lastRecvTick = new long[6], lastPushTick = new long[6];
+    {
+        Arrays.fill(lastRecvTick, Long.MIN_VALUE / 2);
+        Arrays.fill(lastPushTick, Long.MIN_VALUE / 2);
+    }
+
+    private long now() { return getLevel() == null ? 0 : getLevel().getGameTime(); }
+
     public int getLastIn() { return lastIn; }
     public int getLastOut() { return lastOut; }
 
@@ -85,13 +99,17 @@ public class BatteryTile extends NRTile {
         int budget = creative ? CREATIVE_RATE : Math.min(RATE, energy);
         for (Direction f : Direction.values()) {
             if (budget <= 0) break;
-            BlockEntity te = w.getBlockEntity(getBlockPos().relative(f));
-            if (!EnergyRoute.canFeed(Node.BATTERY, EnergyNodes.classify(te))) continue;
-            IEnergyStorage target = Caps.energy(te.getLevel(), te.getBlockPos(), f.getOpposite());
+            BlockPos np = getBlockPos().relative(f);
+            Node to = EnergyNodes.classify(w, np);
+            if (!EnergyRoute.canFeed(Node.BATTERY, to)) continue;
+            // face d'entrée d'un câble externe : on n'y renvoie rien (notre câble BT gère déjà le non-retour)
+            if (to == Node.CONSUMER && w.getGameTime() - lastRecvTick[f.ordinal()] < FACE_HOLD_TICKS) continue;
+            IEnergyStorage target = Caps.energy(w, np, f.getOpposite());
             if (target == null) continue;
             int sent = target.receiveEnergy(budget, false);
             budget -= sent;
             accOut += sent;
+            if (sent > 0 && to == Node.CONSUMER) lastPushTick[f.ordinal()] = w.getGameTime();
             if (!creative && sent > 0) {
                 energy -= sent;
                 setChanged();
@@ -107,13 +125,15 @@ public class BatteryTile extends NRTile {
         public int receiveEnergy(int maxReceive, boolean simulate) {
             if (isCreative() || maxReceive <= 0) return 0;
             if (side != null && getLevel() != null) {
-                Node src = EnergyNodes.classify(getLevel().getBlockEntity(getBlockPos().relative(side)));
+                Node src = EnergyNodes.sender(getLevel(), getBlockPos().relative(side));
                 if (!EnergyRoute.canFeed(src, Node.BATTERY)) return 0;
+                if (src == Node.CONSUMER && now() - lastPushTick[side.ordinal()] < FACE_HOLD_TICKS) return 0; // face de sortie
             }
             int n = Math.min(Math.min(RATE, maxReceive), CAPACITY - energy);
             if (!simulate && n > 0) {
                 energy += n;
                 accIn += n;
+                if (side != null && EnergyNodes.sender(getLevel(), getBlockPos().relative(side)) == Node.CONSUMER) lastRecvTick[side.ordinal()] = now();
                 setChanged();
             }
             return n;

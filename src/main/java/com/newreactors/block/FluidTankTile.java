@@ -164,6 +164,10 @@ public class FluidTankTile extends NRTile {
         BlockPos np = getBlockPos().relative(out);
         BlockEntity te = w.getBlockEntity(np);
         if (te == null || (side && te instanceof FluidTankTile)) return;
+        // Faces latérales : seulement vers les blocs du mod (conduits, machines, ports). Un tuyau d'un autre mod
+        // (Mekanism, Pipez, EnderIO...) renverrait sinon le fluide dans le réservoir d'arrivée, qui le repousserait
+        // dans le tuyau, en boucle : on le laisse pomper lui-même (mode extraction / pull).
+        if (side && !isOwn(te)) return;
         IFluidHandler h = Caps.fluid(w, np, out.getOpposite());
         if (h == null) return;
         FluidStack offer = fluid.copyWithAmount(Math.min(fluid.getAmount(), FluidTransport.TANK_PUSH_PER_TICK));
@@ -174,6 +178,11 @@ public class FluidTankTile extends NRTile {
         } finally {
             sidePush = false;
         }
+    }
+
+    private static boolean isOwn(BlockEntity te) {
+        var key = net.minecraft.core.registries.BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(te.getType());
+        return key != null && key.getNamespace().equals(com.newreactors.core.NewReactors.MODID);
     }
 
     @Override
