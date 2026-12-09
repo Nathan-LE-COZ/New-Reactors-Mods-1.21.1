@@ -14,16 +14,22 @@ New Reactors s'ajoute tel quel dans `mods/` : pas de mixin, pas de dépendance, 
 | Powah (câble d'énergie) | ✅ | — | — | — |
 | Modern Dynamics (tuyau fluide) | — | ✅ | ✅ | — |
 | Immersive Engineering (tuyau fluide) | — | ✅ | ✅ | — |
-| Almost Unified | doublons unifiés, nos recettes restent valides | | | |
-| Uranium brut Mekanism, Immersive Engineering, Powah | broyé par notre broyeur | | | |
+| Flux Networks (plug → point) | ✅ | — | — | — |
+| XNet (canaux énergie / fluide / objets) | ✅ | ✅ | ✅ | ✅ |
+| LaserIO (cartes énergie / fluide / objets) | ✅ | ✅ | ✅ | ✅ |
+| Refined Storage 2 (importeur → stockage → exporteur filtré) | — | ✅ | ✅ | ✅ |
+| Integrated Tunnels (importeur → interface → exporteur, carte variable `true`) | ✅ | ✅ | ✅ | ✅ |
+| All The Ores | doublons de minerais non générés, uranium broyable | | | |
+| Almost Unified (config ATM10) | doublons unifiés, nos recettes restent valides | | | |
+| Uranium brut All The Ores, Mekanism, Immersive Engineering, Powah | broyé par notre broyeur | | | |
 
-Scénarios : batterie → câble → batterie + broyeur ; réservoir → tuyau → réservoir ; coffre → tuyau → broyeur → tuyau → coffre.
+Scénarios : batterie → câble → batterie + broyeur ; réservoir → tuyau → réservoir ; coffre → tuyau → broyeur (→ tuyau → coffre).
+Réseaux (XNet, LaserIO, RS, IT) réglés par réflexion comme via leur GUI : mêmes réglages qu'un joueur.
 Chargés en même temps sans erreur : AE2, Create, Industrial Foregoing, SFM, Jade.
 
 **Contrat des capabilities** (GameTest `capabilityContract`, sans autre mod) : tous nos blocs, 7 faces,
 868 handlers. Une opération simulée ne modifie jamais le contenu, et `canExtract`/`canReceive` sont respectés.
-C'est ce dont dépendent AE2, Refined Storage, SFM, XNet, LaserIO, Flux Networks et Integrated Tunnels. Ces mods sont
-publiés seulement sur CurseForge et ne sont pas téléchargeables ici : ils ne sont pas testés en jeu.
+C'est ce dont dépendent aussi AE2 et SFM (non testés en transfert).
 
 ## Comportement avec les câbles/tuyaux des autres mods
 
@@ -61,3 +67,8 @@ ils ne se raccordent pas à nos blocs, comme à tout bloc FE.
 python3 tools/fetch_atm10_mods.py
 ./gradlew runCompatGameTestServer
 ```
+
+`fetch_atm10_mods.py` télécharge les mods Modrinth (SHA-1 vérifié) et la config Almost Unified d'ATM10.
+Les mods publiés seulement sur CurseForge sont à copier à la main dans `run/compat/mods/` (versions ATM10) :
+XNet + RFToolsBase + McJtyLib, LaserIO, Flux Networks, Refined Storage, Integrated Dynamics + Tunnels +
+Cyclops Core + Common Capabilities, All The Ores. Les tests d'un mod absent sont simplement ignorés.

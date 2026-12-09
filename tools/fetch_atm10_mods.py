@@ -6,9 +6,10 @@
 
 Source : docs/compat/atm10_modlist.json (config/crash_assistant/modlist.json du repo AllTheMods/ATM-10).
 Les jars sont pris sur Modrinth par empreinte SHA-1 : même fichier qu'ATM10, vérifié après téléchargement.
-Les mods publiés seulement sur CurseForge (XNet, LaserIO, Flux Networks, Refined Storage, Integrated Dynamics,
-All The Ores...) ne sont pas récupérables ainsi ; ils passent par les mêmes capabilities NeoForge
-(couvertes par le GameTest capabilityContract).
+Config Almost Unified d'ATM10 copiée dans run/compat/config/almostunified (priorités alltheores).
+Les mods publiés seulement sur CurseForge sont à copier à la main dans run/compat/mods (versions ATM10) :
+XNet + RFToolsBase + McJtyLib, LaserIO, Flux Networks, Refined Storage, Integrated Dynamics + Tunnels
++ Cyclops Core + Common Capabilities, All The Ores. Leurs tests sont ignorés s'ils sont absents.
 """
 import hashlib
 import json
@@ -19,6 +20,9 @@ import urllib.request
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODLIST = os.path.join(ROOT, "docs", "compat", "atm10_modlist.json")
 OUT = os.path.join(ROOT, "run", "compat", "mods")
+AU_OUT = os.path.join(ROOT, "run", "compat", "config", "almostunified")
+AU_URL = "https://raw.githubusercontent.com/AllTheMods/ATM-10/main/config/almostunified/"
+AU_FILES = ["duplicates.json", "placeholders.json", "tags.json", "unification/materials.json"]
 UA = {"User-Agent": "newreactors-compat-tests"}
 
 # câbles/tuyaux testés + dépendances obligatoires + unification
@@ -62,6 +66,12 @@ def main():
         print(f"  {'ok' if ok else 'SHA1 FAUX'}  {mod:22} {f['filename']}")
         if not ok:
             sys.exit(1)
+    for name in AU_FILES:
+        dest = os.path.join(AU_OUT, name)
+        os.makedirs(os.path.dirname(dest), exist_ok=True)
+        with urllib.request.urlopen(urllib.request.Request(AU_URL + name, headers=UA)) as r, open(dest, "wb") as o:
+            o.write(r.read())
+        print(f"  ok  almostunified/{name}")
 
 
 if __name__ == "__main__":

@@ -52,7 +52,7 @@ outils Nébrium : tag `newreactors:incorrect_for_nebrium_tool`.
 - [x] 10 GameTests verts (`./gradlew runGameTestServer`) : recettes/tags, contrat des capabilities (868 handlers, toutes faces), pose des 84 blocs, gaz (colonne + nappe, rien au sol), minerais via config (veine + placement), MK1 formé puis cassé, broyeur, réservoir qui garde son fluide, liquide
 - [x] Client (Xvfb) : chargement sans erreur de modèle/texture, 173 icônes rendues ; MK1/2/3 formés, gaz, verre/réservoirs transparents, toutes les GUI ouvertes au clic droit, manuel — captures `docs/captures_1_21_1/`
 - [x] Blocs, BE, menus, écrans, renderers, manuel, radioprotection, équipement Nébrium, 132 recettes
-- [x] **Compatibilité ATM10** : 31 GameTests verts avec les jars exacts du pack (`./gradlew runCompatGameTestServer`) — câbles/tuyaux Mekanism, Pipez, EnderIO, Powah, Modern Dynamics, Immersive Engineering ; Almost Unified ; uranium des autres mods — `docs/compat/ATM10.md`
+- [x] **Compatibilité ATM10** : 48 GameTests verts avec les jars exacts du pack (`./gradlew runCompatGameTestServer`) — câbles/tuyaux Mekanism, Pipez, EnderIO, Powah, Modern Dynamics, Immersive Engineering ; réseaux Flux Networks, XNet, LaserIO, Refined Storage, Integrated Tunnels ; All The Ores + Almost Unified (config ATM10) ; uranium des autres mods — `docs/compat/ATM10.md`
 - [ ] **Validation en jeu manuelle** (réacteur en marche avec combustible, chaîne vapeur/électricité) — checklist `docs/TESTS_EN_JEU.md`
 - [ ] Équilibrage après tests
 
@@ -71,7 +71,7 @@ python3 tools/check_assets.py
 ./gradlew runGameTestServer
 ```
 
-Compatibilité ATM10 (télécharge 15 jars du pack, vérifiés par SHA-1, dans `run/compat/mods`) :
+Compatibilité ATM10 (télécharge 15 jars Modrinth du pack, vérifiés par SHA-1, + config Almost Unified ATM10 ; mods CurseForge à copier à la main, cf. `docs/compat/ATM10.md`) :
 
 ```bash
 python3 tools/fetch_atm10_mods.py
